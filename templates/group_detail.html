@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% from "parts.html" import person %}
+
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+    <div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <h1 class="page-title" style="font-size:1.6rem; margin:0;">{{ group.name }}</h1>
+        {% if is_owner %}
+          <span class="badge badge-primary">You are Owner</span>
+        {% endif %}
+      </div>
+      <p style="color:var(--muted); margin:4px 0 0;">{{ group.description or "No description provided." }}</p>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      {% if not is_member %}
+        <form method="post" action="{{ url_for('join_group', group_id=group.id) }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="button" type="submit">Join Group</button>
+        </form>
+      {% else %}
+        {% if not is_owner %}
+          <form method="post" action="{{ url_for('leave_group', group_id=group.id) }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button class="button quiet sm" type="submit">Leave Group</button>
+          </form>
+        {% else %}
+          <form method="post" action="{{ url_for('delete_group', group_id=group.id) }}" onsubmit="return confirm('Delete this group?');">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button class="button danger sm" type="submit">Delete Group</button>
+          </form>
+        {% endif %}
+      {% endif %}
+      <a class="button quiet sm" href="{{ url_for('groups') }}">← All Groups</a>
+    </div>
+  </div>
+</div>
+
+<div class="page-grid">
+  <!-- Left Column: Group Wall Discussion -->
+  <section>
+    <div class="card">
+      <h2 style="font-size:1.15rem; margin:0 0 12px;">Group Wall Discussion</h2>
+
+      <!-- Wall Composer -->
+      {% if is_member %}
+        <form method="post" action="{{ url_for('post_to_group', group_id=group.id) }}" enctype="multipart/form-data" style="margin-bottom:20px;">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <textarea
+            name="text"
+            rows="2"
+            maxlength="1000"
+            placeholder="Post a message or question to the group..."
+            style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:8px;"
+          ></textarea>
+
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label class="file-upload-label">
+              <span>📷 Attach Image</span>
+              <input type="file" name="image" class="file-upload-input" accept="image/*">
+            </label>
+            <button class="button sm" type="submit">Post to Wall</button>
+          </div>
+        </form>
+      {% else %}
+        <div style="background:var(--wash); padding:12px; border-radius:var(--radius-sm); text-align:center; margin-bottom:16px;">
+          <p style="margin:0; font-size:0.9rem; color:var(--muted);">Join this group to post messages on the wall.</p>
+        </div>
+      {% endif %}
+
+      <!-- Wall Messages Feed -->
+      <div class="wall-feed">
+        {% for msg in wall %}
+          {% set msg_author = users.get(msg.author) %}
+          {% set is_mine = (msg.author == me) %}
+          <div class="wall-bubble {{ 'mine' if is_mine else '' }}" id="wall-msg-{{ msg.id }}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:12px;">
+              <a href="{{ url_for('profile', username=msg.author) }}" style="font-weight:700; font-size:0.85rem; color:var(--ink);">
+                {{ msg_author.name if msg_author and msg_author.name else ('@' + msg.author) }}
+              </a>
+              <small style="color:var(--muted); font-size:0.72rem;">#{{ msg.id }}</small>
+            </div>
+
+            {% if msg.reply_to %}
+              <div style="border-left:3px solid var(--primary-light); padding-left:8px; margin-bottom:6px; font-size:0.78rem; color:var(--muted);">
+                Replying to message #{{ msg.reply_to }}
+              </div>
+            {% endif %}
+
+            <p style="margin:0 0 6px; font-size:0.9rem; line-height:1.5;">{{ msg.text }}</p>
+
+            {% if msg.image_path %}
+              <div style="max-height:260px; overflow:hidden; border-radius:8px; margin-top:6px;">
+                <img src="/{{ msg.image_path }}" style="width:100%; display:block; object-fit:cover;" alt="Group attachment">
+              </div>
+            {% endif %}
+
+            {% if is_member and not is_mine %}
+              <div style="margin-top:6px; text-align:right;">
+                <button type="button" class="text-button" style="font-size:0.75rem;" onclick="document.getElementById('reply-to-input').value='{{ msg.id }}';">
+                  ↩ Reply
+                </button>
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <div style="text-align:center; padding:32px; color:var(--muted);">
+            <p>No messages on the wall yet. Start the conversation!</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Right Column: Member Roster -->
+  <aside>
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Members ({{ group.members|length }})</h2>
+      </div>
+      <ul class="network-list">
+        {% for username in group.members %}
+          <li class="network-item">
+            {{ person(username, users) }}
+            {% if username == group.owner %}
+              <span class="badge badge-primary" style="font-size:0.7rem;">Owner</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

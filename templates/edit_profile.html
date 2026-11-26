@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width:640px; margin: 0 auto;">
+  <div class="card">
+    <div class="card-header" style="margin-bottom:20px;">
+      <h1 class="card-title" style="font-size:1.4rem;">Edit Your Profile</h1>
+      <a class="button quiet sm" href="{{ url_for('profile', username=me) }}">Cancel</a>
+    </div>
+
+    <form method="post" action="{{ url_for('edit_profile') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+
+      <div style="margin-bottom:16px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Full Name *</label>
+        <input
+          type="text"
+          name="name"
+          required
+          maxlength="60"
+          value="{{ user.name if user else '' }}"
+          style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+        >
+      </div>
+
+      <div style="display:grid; grid-template-columns: 2fr 1fr; gap:16px; margin-bottom:16px;">
+        <div>
+          <label style="display:block; font-weight:600; margin-bottom:6px;">Programme / Department *</label>
+          <input
+            type="text"
+            name="programme"
+            required
+            maxlength="60"
+            value="{{ user.programme if user else '' }}"
+            placeholder="e.g. Electrical & Computer Science"
+            style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+          >
+        </div>
+        <div>
+          <label style="display:block; font-weight:600; margin-bottom:6px;">Academic Year *</label>
+          <select
+            name="year"
+            style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius-sm); background:#fff;"
+          >
+            <option value="1" {{ 'selected' if user and user.year == '1' else '' }}>Year 1</option>
+            <option value="2" {{ 'selected' if user and user.year == '2' else '' }}>Year 2</option>
+            <option value="3" {{ 'selected' if user and user.year == '3' else '' }}>Year 3</option>
+            <option value="4" {{ 'selected' if user and user.year == '4' else '' }}>Year 4</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Short Bio</label>
+        <textarea
+          name="bio"
+          rows="3"
+          maxlength="240"
+          placeholder="Brief intro about your technical interests, projects, or lab research..."
+          style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+        >{{ user.bio if user else '' }}</textarea>
+        <small style="color:var(--muted); display:block; margin-top:4px;">Up to 240 characters.</small>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Skills (Comma-separated)</label>
+        <input
+          type="text"
+          name="skills"
+          maxlength="200"
+          value="{{ user.skills|join(', ') if user and user.skills else '' }}"
+          placeholder="e.g. Python, Verilog, C++, Circuits, Figma, SQL, 3D Modelling"
+          style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+        >
+        <small style="color:var(--muted); display:block; margin-top:4px;">
+          Indexed in the campus Inverted Index for finding study partners.
+        </small>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <a class="button quiet" href="{{ url_for('profile', username=me) }}">Cancel</a>
+        <button class="button" type="submit">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

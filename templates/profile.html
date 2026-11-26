@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "parts.html" import person, person_list, connection_buttons, post_card %}
+
+{% block content %}
+<section class="card" style="padding:0; overflow:hidden;">
+  <div class="profile-cover"></div>
+  <div style="padding: 0 24px 20px;">
+    <div class="profile-meta-head">
+      <span class="avatar avatar-lg">{{ (student.name[0] if student.name else username[0])|upper }}</span>
+      <div style="display:flex; gap:10px;">
+        {% if is_own %}
+          <a class="button quiet" href="{{ url_for('edit_profile') }}">Edit Profile ✎</a>
+        {% else %}
+          {% if relationship == "connected" %}
+            {{ connection_buttons(username, [("remove", "Remove Connection")], csrf) }}
+          {% elif relationship == "sent" %}
+            {{ connection_buttons(username, [("cancel", "Cancel Request")], csrf) }}
+          {% elif relationship == "received" %}
+            {{ connection_buttons(username, [("accept", "Accept Request"), ("reject", "Decline")], csrf) }}
+          {% else %}
+            {{ connection_buttons(username, [("send", "+ Connect")], csrf) }}
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="profile-title">
+      <h1>{{ student.name }}</h1>
+      <p style="color:var(--muted); margin:0 0 10px; font-size:0.95rem;">
+        @{{ username }} · {{ student.programme }} · Year {{ student.year }}
+      </p>
+      {% if student.bio %}
+        <p style="font-size:0.95rem; line-height:1.6; margin:0 0 12px; max-width:720px;">{{ student.bio }}</p>
+      {% endif %}
+
+      {% if student.skills %}
+        <div style="margin-top:12px;">
+          <small style="font-weight:700; text-transform:uppercase; font-size:0.75rem; letter-spacing:0.05em; color:var(--muted);">Skills & Expertise</small>
+          <ul class="skills-list">
+            {% for skill in student.skills %}
+              <li class="skill-chip">{{ skill }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="page-grid">
+  <!-- Left Column: Student's Posts -->
+  <section aria-label="Student Posts">
+    <h2 style="font-size:1.2rem; margin:0 0 16px;">{{ "Your Updates" if is_own else student.name + "'s Updates" }}</h2>
+    {% for post in posts %}
+      {{ post_card(post, users, me, csrf, "profile", open_discussion) }}
+    {% else %}
+      <div class="card" style="text-align:center; padding:36px; color:var(--muted);">
+        <p style="margin:0;">No updates posted yet.</p>
+      </div>
+    {% endfor %}
+  </section>
+
+  <!-- Right Column: Network Relationship & Mutual Connections (If Other Student) -->
+  <aside>
+    {% if not is_own %}
+      <!-- Shortest Connection Chain (BFS) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Network Distance</h2>
+          <span class="badge badge-primary">Shortest Path (BFS)</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">
+          <strong>{{ degree_label }}</strong>
+        </p>
+
+        {% if path %}
+          <small style="color:var(--muted); display:block; margin-bottom:6px;">Shortest Connection Chain:</small>
+          <div class="bfs-chain">
+            {% for hop in path %}
+              {% set hop_user = users.get(hop) %}
+              <a href="{{ url_for('profile', username=hop) }}" class="bfs-hop" style="{{ 'color:var(--primary); font-weight:700;' if (hop == me or hop == username) else '' }}">
+                {{ hop_user.name if hop_user and hop_user.name else ('@' + hop) }}
+              </a>
+              {% if not loop.last %}
+                <span class="bfs-arrow">➔</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <p style="font-size:0.85rem; color:var(--muted); margin:0;">No path connects you to this student in the graph.</p>
+        {% endif %}
+      </section>
+
+      <!-- Mutual Connections (Set Intersection) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            Mutual Connections
+            <span class="count">{{ mutual|length }}</span>
+          </h2>
+          <small style="color:var(--muted);">Mutual Friends (Set &cap;)</small>
+        </div>
+        {{ person_list(mutual, users, "No mutual connections yet.") }}
+      </section>
+    {% else %}
+      <!-- Profile Status Card (For Self) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Profile Status</h2>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+          Your profile is indexed in the Trie and available for classmates to search and connect with.
+        </p>
+        <a class="button quiet sm" href="{{ url_for('edit_profile') }}">Edit Details ✎</a>
+      </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

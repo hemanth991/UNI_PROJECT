@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% from "parts.html" import person %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:20px;">
+  <div>
+    <h1 class="page-title">Study Groups &amp; Communities</h1>
+    <p class="page-subtitle">Collaborate in project groups and explore connected student clusters.</p>
+  </div>
+  <button class="button" onclick="document.getElementById('createGroupModal').style.display='block'">+ New Study Group</button>
+</div>
+
+<!-- Create Group Modal / Inline Form -->
+<div class="card" id="createGroupModal" style="display:none; border-color:var(--primary-light); background:var(--wash);">
+  <div class="card-header">
+    <h2 class="card-title">Create a Study or Project Group</h2>
+    <button type="button" class="text-button" onclick="document.getElementById('createGroupModal').style.display='none'">✕ Close</button>
+  </div>
+  <form method="post" action="{{ url_for('groups') }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div style="margin-bottom:12px;">
+      <label style="display:block; font-weight:600; margin-bottom:4px;">Group Name *</label>
+      <input type="text" name="name" required maxlength="60" placeholder="e.g. Embedded Firmware Cohort" style="width:100%; padding:8px 12px; border:1px solid var(--border); border-radius:var(--radius-sm);">
+    </div>
+    <div style="margin-bottom:16px;">
+      <label style="display:block; font-weight:600; margin-bottom:4px;">Description</label>
+      <textarea name="description" rows="2" maxlength="200" placeholder="Purpose of this group..." style="width:100%; padding:8px 12px; border:1px solid var(--border); border-radius:var(--radius-sm);"></textarea>
+    </div>
+    <button class="button" type="submit">Create Group</button>
+  </form>
+</div>
+
+<div class="page-grid">
+  <!-- Left Column: Student Created Study Groups -->
+  <section>
+    <div class="card-header">
+      <h2 class="card-title">Active Study Groups ({{ all_groups|length }})</h2>
+    </div>
+
+    <div class="group-grid">
+      {% for group in all_groups %}
+        {% set is_member = me in group.members %}
+        {% set is_owner = me == group.owner %}
+        <div class="group-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <h3>{{ group.name }}</h3>
+            {% if is_owner %}
+              <span class="badge badge-primary">👑 Owner</span>
+            {% elif is_member %}
+              <span class="badge badge-success">Member</span>
+            {% endif %}
+          </div>
+          <p>{{ group.description or "No description provided." }}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:10px;">
+            <small style="color:var(--muted); font-weight:600;">{{ group.members|length }} Student{{ '' if group.members|length == 1 else 's' }}</small>
+            <a class="button sm {{ 'quiet' if not is_member else '' }}" href="{{ url_for('group_detail', group_id=group.id) }}">
+              {{ 'Open Wall ➔' if is_member else 'View Group' }}
+            </a>
+          </div>
+        </div>
+      {% else %}
+        <div class="card" style="grid-column: 1 / -1; text-align:center; padding:36px; color:var(--muted);">
+          <p>No study groups created yet. Click '+ New Study Group' to start one!</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Right Column: Algorithmic Communities (Connected Components & DSU) -->
+  <aside>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Network Communities</h2>
+        <span class="badge badge-primary">Union-Find (DSU)</span>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
+        Clusters of closely connected students automatically detected using Disjoint Set Union (Union-Find) and BFS Connected Components.
+      </p>
+
+      {% for cluster in communities %}
+        {% set contains_me = me in cluster %}
+        <div style="padding:10px 12px; border-radius:var(--radius-sm); margin-bottom:10px; background:{{ '#ede9fe' if contains_me else 'var(--wash)' }}; border:1px solid {{ '#c4b5fd' if contains_me else 'var(--border)' }};">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong style="font-size:0.88rem; color:{{ 'var(--primary-dark)' if contains_me else 'var(--ink)' }};">
+              Cluster #{{ loop.index }} ({{ cluster|length }} students)
+            </strong>
+            {% if contains_me %}
+              <span class="badge badge-primary" style="font-size:0.65rem;">Your Cluster</span>
+            {% endif %}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px;">
+            {% for username in cluster %}
+              {% set u = users.get(username) %}
+              <a href="{{ url_for('profile', username=username) }}" style="font-size:0.8rem; background:#fff; padding:2px 8px; border-radius:var(--radius-full); border:1px solid var(--border); color:var(--ink);">
+                @{{ username }}
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <p style="color:var(--muted); font-size:0.88rem;">No multi-student clusters detected yet.</p>
+      {% endfor %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "parts.html" import person, connection_buttons %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:20px;">
+  <div>
+    <h1 class="page-title">Study Partner Matcher</h1>
+    <p class="page-subtitle">
+      Find project collaborators and study buddies using the campus skill index &amp; skill similarity matching.
+    </p>
+  </div>
+</div>
+
+<!-- Skill Chips Filter (From Inverted Index) -->
+<div class="card" style="padding:16px 20px;">
+  <small style="font-weight:700; text-transform:uppercase; font-size:0.75rem; letter-spacing:0.05em; color:var(--muted); display:block; margin-bottom:8px;">
+    Filter by Campus Skill (Inverted Index)
+  </small>
+  <div class="skills-list">
+    <a class="skill-chip {{ 'badge-primary' if not selected_skill else '' }}" href="{{ url_for('study_partners') }}">
+      ★ All Skills (My Profile Match)
+    </a>
+    {% for skill, count in all_skills %}
+      <a class="skill-chip {{ 'badge-primary' if selected_skill == skill else '' }}" href="{{ url_for('study_partners', skill=skill) }}">
+        {{ skill }} ({{ count }})
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Matches Grid -->
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:20px;">
+  {% for partner in partners %}
+    {% set p_username = partner.username %}
+    {% set p_user = users.get(p_username) %}
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+          {{ person(p_username, users) }}
+          <span class="badge badge-success">{{ partner.match_score }}% Match</span>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px; line-height:1.5;">
+          {{ partner.bio or "No bio provided." }}
+        </p>
+
+        {% if partner.shared_skills %}
+          <div style="margin-bottom:14px;">
+            <small style="color:var(--muted); font-size:0.75rem; font-weight:700;">SHARED SKILLS:</small>
+            <div class="skills-list" style="margin-top:4px;">
+              {% for s in partner.shared_skills %}
+                <span class="skill-chip" style="background:#d1fae5; color:#065f46;">✓ {{ s }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <div style="border-top:1px solid var(--border-light); padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
+        <a class="button quiet sm" href="{{ url_for('profile', username=p_username) }}">View Profile</a>
+        {{ connection_buttons(p_username, [("send", "+ Connect")], csrf, "partners") }}
+      </div>
+    </div>
+  {% else %}
+    <div class="card" style="grid-column: 1 / -1; text-align:center; padding:48px 24px; color:var(--muted);">
+      <span style="font-size:2.2rem; display:block; margin-bottom:8px;">🤝</span>
+      <p style="margin:0;">No matching classmates found for this skill selection.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

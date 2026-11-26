@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    (function() {
+      var saved = localStorage.getItem("cu_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <!-- Sleek Geometric Vector Logo & Refined Typography -->
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="6" r="3.5" fill="#C59B27" />
+          <circle cx="6" cy="24" r="3" fill="#8B263E" />
+          <circle cx="26" cy="24" r="3" fill="#8B263E" />
+          <circle cx="16" cy="18" r="4.5" fill="#8B263E" />
+          <line x1="16" y1="6" x2="16" y2="18" stroke="#C59B27" stroke-width="2" stroke-linecap="round" />
+          <line x1="6" y1="24" x2="16" y2="18" stroke="#8B263E" stroke-width="2" stroke-linecap="round" />
+          <line x1="26" y1="24" x2="16" y2="18" stroke="#8B263E" stroke-width="2" stroke-linecap="round" />
+          <line x1="6" y1="24" x2="26" y2="24" stroke="rgba(139,38,62,0.3)" stroke-width="1.5" stroke-dasharray="2 2" />
+          <circle cx="16" cy="18" r="2" fill="#FAF7F2" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">Chanakya</span>
+        <span class="brand-subtitle">Connect</span>
+      </span>
+    </a>
+
+    {% if me %}
+      <nav aria-label="Main Navigation">
+        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Feed</a>
+        <a href="{{ url_for('connections') }}" {% if request.endpoint == 'connections' %}aria-current="page"{% endif %}>
+          Network
+          {% if incoming_count > 0 %}
+            <span class="badge badge-danger">{{ incoming_count }}</span>
+          {% endif %}
+        </a>
+        <a href="{{ url_for('groups') }}" {% if request.endpoint in ['groups', 'group_detail'] %}aria-current="page"{% endif %}>Groups</a>
+        <a href="{{ url_for('visual_graph') }}" {% if request.endpoint == 'visual_graph' %}aria-current="page"{% endif %}>Visual Graph</a>
+        <a href="{{ url_for('analytics') }}" {% if request.endpoint == 'analytics' %}aria-current="page"{% endif %}>Infographics</a>
+        <a href="{{ url_for('study_partners') }}" {% if request.endpoint == 'study_partners' %}aria-current="page"{% endif %}>Study Partners</a>
+        <a href="{{ url_for('notifications') }}" {% if request.endpoint == 'notifications' %}aria-current="page"{% endif %}>
+          Notifications
+          {% if unread_notifications > 0 %}
+            <span class="badge badge-primary">{{ unread_notifications }}</span>
+          {% endif %}
+        </a>
+      </nav>
+
+      <div class="topbar-right">
+        <!-- Live Trie Autocomplete Search -->
+        <div class="search-wrapper">
+          <input
+            type="search"
+            class="search-input"
+            id="navSearchInput"
+            placeholder="Search students (Trie)..."
+            autocomplete="off"
+            aria-label="Search students"
+          >
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+
+        <!-- User Utilities & Dark Mode Dropdown -->
+        <div class="user-menu-wrapper" id="userMenuWrapper">
+          <button class="user-menu-button" id="userMenuBtn" aria-expanded="false" aria-haspopup="true" title="User Menu & Settings">
+            <span class="avatar avatar-sm">{{ my_profile.name[0]|upper if my_profile and my_profile.name else me[0]|upper }}</span>
+            <span class="user-menu-name">@{{ me }}</span>
+            <svg class="chevron-icon" width="12" height="12" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+
+          <div class="user-dropdown-menu" id="userDropdownMenu" role="menu">
+            <div class="dropdown-header">
+              <strong>{{ my_profile.name if my_profile and my_profile.name else me }}</strong>
+              <span class="dropdown-user-handle">@{{ me }}</span>
+              {% if my_profile and my_profile.programme %}
+                <span class="dropdown-dept">{{ my_profile.programme }}</span>
+              {% endif %}
+            </div>
+
+            <div class="dropdown-divider"></div>
+
+            <a href="{{ url_for('profile', username=me) }}" class="dropdown-item" role="menuitem">
+              <span>👤</span> My Profile
+            </a>
+            <a href="{{ url_for('edit_profile') }}" class="dropdown-item" role="menuitem">
+              <span>✏️</span> Edit Profile
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <!-- Dark Mode Toggle Button -->
+            <button type="button" class="dropdown-item dropdown-toggle-item" id="themeToggleBtn" role="menuitem">
+              <span style="display:flex; align-items:center; gap:8px;">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Dark Theme</span>
+              </span>
+              <span class="theme-switch-indicator" id="themeIndicator">OFF</span>
+            </button>
+
+            <!-- Preferences & Settings Modal Button -->
+            <button type="button" class="dropdown-item" id="openSettingsBtn" role="menuitem">
+              <span>⚙️</span> Preferences &amp; Settings
+            </button>
+
+            <!-- Help & Viva Guide Modal Button -->
+            <button type="button" class="dropdown-item" id="openHelpBtn" role="menuitem">
+              <span>📖</span> Help &amp; Viva DSA Guide
+            </button>
+
+            <div class="dropdown-divider"></div>
+
+            <!-- Switch Student Account -->
+            <a href="{{ url_for('login', switch='1') }}" class="dropdown-item" role="menuitem">
+              <span>🔄</span> Switch Account
+            </a>
+
+            <!-- Sign Out -->
+            <form method="post" action="{{ url_for('logout') }}" style="margin:0;">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              <button type="submit" class="dropdown-item danger-item" role="menuitem" style="width:100%; text-align:left; background:none; border:none; cursor:pointer;">
+                <span>🚪</span> Sign Out
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="topbar-right">
+        <!-- Standalone Theme Toggle for Public / Login Pages -->
+        <button type="button" class="theme-toggle-btn-standalone" id="themeToggleBtnStandalone" title="Toggle Dark Theme" aria-label="Toggle Dark Theme">
+          <span id="themeIconStandalone">🌙</span>
+        </button>
+        <a class="button sm" href="{{ url_for('login') }}">Sign In</a>
+        <a class="button quiet sm" href="{{ url_for('signup') }}">Register</a>
+      </div>
+    {% endif %}
+  </div>
+</header>
+
+<main>
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="notice notice-{{ category if category in ['error', 'success', 'info'] else 'info' }}" role="alert">
+          <span>{{ msg }}</span>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<!-- Floating Undo Notification (Action Stack) -->
+{% if me and can_undo %}
+  <div class="undo-toast" id="undoToast">
+    <span>{{ undo_text }}</span>
+    <form method="post" action="{{ url_for('undo_action') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="next" value="{{ request.full_path }}">
+      <button type="submit">Undo ↩</button>
+    </form>
+  </div>
+{% endif %}
+
+<!-- ====================================================================
+     HELP & VIVA DSA GUIDE MODAL (Clear Explanations & No Undefined Jargon)
+     ==================================================================== -->
+<div class="modal-overlay" id="helpModal" role="dialog" aria-labelledby="helpTitle" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="helpTitle">Engineering DSA Guide &amp; Acronym Reference</h3>
+      <button type="button" class="modal-close-btn" id="closeHelpBtn" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="modal-body">
+      <h4 style="margin:0 0 8px; color:var(--primary); font-size:1rem;">📌 Core Data Structures in this Platform</h4>
+      <p style="margin:0 0 14px; font-size:0.9rem; color:var(--muted);">
+        Every operation on Chanakya Connect runs strictly in-memory using standard Python data structures:
+      </p>
+
+      <ul style="padding-left:20px; margin:0 0 16px; font-size:0.88rem; line-height:1.6;">
+        <li><strong>Graph G(V, E) Adjacency List:</strong> Models students as vertices and mutual friendships as undirected edges for $O(1)$ connection verification.</li>
+        <li><strong>BFS (Breadth-First Search):</strong> Explores connections level-by-level to compute the exact shortest chain between any two students in $O(V+E)$ time.</li>
+        <li><strong>Jaccard Similarity:</strong> Recommends potential friends by measuring neighborhood overlap: $J(u, v) = \frac{|N(u) \cap N(v)|}{|N(u) \cup N(v)|}$.</li>
+        <li><strong>K-Way Merge Feed (Min/Max Heap):</strong> Merges chronologically ordered posts from all friends into a unified home feed in $O(P \log K)$ time.</li>
+        <li><strong>Trie (Prefix Tree):</strong> Fast prefix tree with Stack DFS supporting sub-millisecond student name autocomplete.</li>
+        <li><strong>DSU (Disjoint Set Union / Union-Find):</strong> Partitions students into connected community clusters using path compression in nearly linear $O(E \cdot \alpha(V))$ time.</li>
+        <li><strong>LIFO Dual-Stack (ActionStack):</strong> Invertible command pattern enabling 1-click Undo and Redo.</li>
+        <li><strong>Inverted Index:</strong> Maps technical skills to sets of student usernames for study buddy matching.</li>
+      </ul>
+
+      <h4 style="margin:16px 0 8px; color:var(--primary); font-size:1rem;">📖 Clarification of Platform Acronyms</h4>
+      <div style="background:var(--wash); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; font-size:0.85rem;">
+        <p style="margin:0 0 6px;"><strong>• DSU:</strong> Disjoint Set Union (Union-Find) algorithm for clustering groups.</p>
+        <p style="margin:0 0 6px;"><strong>• BFS:</strong> Breadth-First Search for finding minimum-hop network connection paths.</p>
+        <p style="margin:0 0 6px;"><strong>• FIFO:</strong> First-In, First-Out queue ordering requests and notifications chronologically.</p>
+        <p style="margin:0 0 6px;"><strong>• PBKDF2:</strong> Password-Based Key Derivation Function 2 (salted cryptographic hashing).</p>
+        <p style="margin:0;"><strong>• Trie:</strong> Digital retrieval tree for instant prefix autocomplete searching.</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="button sm" id="closeHelpBtnFooter">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================================
+     PREFERENCES & SETTINGS MODAL
+     ==================================================================== -->
+<div class="modal-overlay" id="settingsModal" role="dialog" aria-labelledby="settingsTitle" aria-hidden="true">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-header">
+      <h3 id="settingsTitle">Platform Preferences</h3>
+      <button type="button" class="modal-close-btn" id="closeSettingsBtn" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div>
+          <label style="font-weight:600; display:block; margin-bottom:6px;">Theme Mode</label>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="button sm quiet" id="btnSetLightTheme" style="flex:1;">☀️ Terracotta Light</button>
+            <button type="button" class="button sm quiet" id="btnSetDarkTheme" style="flex:1;">🌙 Sleek Dark</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-weight:600; display:block; margin-bottom:4px;">Feed Ranking</label>
+          <p style="font-size:0.84rem; color:var(--muted); margin:0 0 6px;">Select your default home feed organization:</p>
+          <select id="feedSortPref" class="form-control" style="font-size:0.88rem;">
+            <option value="chronological">Chronological (K-Way Heap Merge)</option>
+            <option value="trending">Trending Engagement (Max-Heap)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-weight:600; display:block; margin-bottom:4px;">Graph Physics</label>
+          <p style="font-size:0.84rem; color:var(--muted); margin:0;">
+            Interactive 2D physics simulation runs automatically on the <a href="{{ url_for('visual_graph') }}">Visual Graph</a> page.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="button sm" id="closeSettingsBtnFooter">Save Preferences</button>
+    </div>
+  </div>
+</div>
+
+<!-- Global Scripts: Theme, Dropdowns, Modals -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Theme Toggle Management
+  function getCurrentTheme() {
+    return document.documentElement.getAttribute("data-theme") || "light";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("cu_theme", theme);
+    updateThemeDisplays(theme);
+  }
+
+  function toggleTheme() {
+    const next = getCurrentTheme() === "dark" ? "light" : "dark";
+    applyTheme(next);
+  }
+
+  function updateThemeDisplays(theme) {
+    const isDark = theme === "dark";
+    const icon = document.getElementById("themeIcon");
+    const text = document.getElementById("themeText");
+    const indicator = document.getElementById("themeIndicator");
+    const standalone = document.getElementById("themeIconStandalone");
+
+    if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+    if (text) text.textContent = isDark ? "Light Theme" : "Dark Theme";
+    if (indicator) {
+      indicator.textContent = isDark ? "ON" : "OFF";
+      indicator.className = "theme-switch-indicator " + (isDark ? "on" : "");
+    }
+    if (standalone) standalone.textContent = isDark ? "☀️" : "🌙";
+  }
+
+  // Bind Theme Toggle Buttons
+  const themeBtn = document.getElementById("themeToggleBtn");
+  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+
+  const standaloneBtn = document.getElementById("themeToggleBtnStandalone");
+  if (standaloneBtn) standaloneBtn.addEventListener("click", toggleTheme);
+
+  const btnLight = document.getElementById("btnSetLightTheme");
+  if (btnLight) btnLight.addEventListener("click", () => applyTheme("light"));
+
+  const btnDark = document.getElementById("btnSetDarkTheme");
+  if (btnDark) btnDark.addEventListener("click", () => applyTheme("dark"));
+
+  // Initial Sync
+  updateThemeDisplays(getCurrentTheme());
+
+  // User Dropdown Menu Management
+  const userBtn = document.getElementById("userMenuBtn");
+  const userMenu = document.getElementById("userDropdownMenu");
+
+  if (userBtn && userMenu) {
+    userBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      const isOpen = userMenu.classList.toggle("show");
+      userBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", function(e) {
+      if (!userMenu.contains(e.target) && !userBtn.contains(e.target)) {
+        userMenu.classList.remove("show");
+        userBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // Modals Management (Help & Settings)
+  const helpModal = document.getElementById("helpModal");
+  const openHelpBtn = document.getElementById("openHelpBtn");
+  const closeHelpBtn = document.getElementById("closeHelpBtn");
+  const closeHelpBtnFooter = document.getElementById("closeHelpBtnFooter");
+
+  function openHelp() {
+    if (helpModal) {
+      helpModal.classList.add("show");
+      helpModal.setAttribute("aria-hidden", "false");
+      if (userMenu) userMenu.classList.remove("show");
+    }
+  }
+  function closeHelp() {
+    if (helpModal) {
+      helpModal.classList.remove("show");
+      helpModal.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  if (openHelpBtn) openHelpBtn.addEventListener("click", openHelp);
+  if (closeHelpBtn) closeHelpBtn.addEventListener("click", closeHelp);
+  if (closeHelpBtnFooter) closeHelpBtnFooter.addEventListener("click", closeHelp);
+
+  const settingsModal = document.getElementById("settingsModal");
+  const openSettingsBtn = document.getElementById("openSettingsBtn");
+  const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+  const closeSettingsBtnFooter = document.getElementById("closeSettingsBtnFooter");
+
+  function openSettings() {
+    if (settingsModal) {
+      settingsModal.classList.add("show");
+      settingsModal.setAttribute("aria-hidden", "false");
+      if (userMenu) userMenu.classList.remove("show");
+    }
+  }
+  function closeSettings() {
+    if (settingsModal) {
+      settingsModal.classList.remove("show");
+      settingsModal.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  if (openSettingsBtn) openSettingsBtn.addEventListener("click", openSettings);
+  if (closeSettingsBtn) closeSettingsBtn.addEventListener("click", closeSettings);
+  if (closeSettingsBtnFooter) closeSettingsBtnFooter.addEventListener("click", closeSettings);
+
+  // Close modals on overlay backdrop click
+  window.addEventListener("click", function(e) {
+    if (e.target === helpModal) closeHelp();
+    if (e.target === settingsModal) closeSettings();
+  });
+});
+</script>
+
+<script src="{{ url_for('static', filename='search.js') }}"></script>
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

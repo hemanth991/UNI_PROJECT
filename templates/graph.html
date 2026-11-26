@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:16px;">
+  <div>
+    <h1 class="page-title">Interactive Network Graph</h1>
+    <p class="page-subtitle">
+      Real-time 2D visual representation of student vertices V and undirected connection edges E.
+    </p>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a class="button quiet sm" href="{{ url_for('connections') }}">← Back to Network</a>
+  </div>
+</div>
+
+<div class="graph-container">
+  <canvas id="networkCanvas"></canvas>
+
+  <!-- Floating HUD Panel -->
+  <div class="graph-hud" id="graphHud">
+    <h2>Student Network Inspector</h2>
+    <div id="hudContent">
+      <p style="margin:0 0 8px; color:#F5EBE6;">Click any student node to inspect degree and highlight shortest connection path (BFS).</p>
+      <div style="display:flex; gap:12px; font-size:0.75rem; color:#D4B2A7; border-top:1px solid rgba(197, 155, 39, 0.3); padding-top:6px;">
+        <span>Nodes: <strong>{{ stats.users }}</strong></span>
+        <span>Edges: <strong>{{ stats.connections }}</strong></span>
+        <span>Clusters: <strong>{{ stats.communities }}</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graph Controls -->
+  <div class="graph-controls">
+    <button class="graph-btn" id="btnCenterMe">Center on Me</button>
+    <button class="graph-btn" id="btnResetSimulation">Restart Layout</button>
+    <button class="graph-btn" id="btnToggleLabels">Toggle Names</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const canvas = document.getElementById("networkCanvas");
+  const ctx = canvas.getContext("2d");
+  const hudContent = document.getElementById("hudContent");
+  const currentUsername = "{{ me }}";
+
+  let width = canvas.parentElement.clientWidth;
+  let height = canvas.parentElement.clientHeight;
+  canvas.width = width;
+  canvas.height = height;
+
+  window.addEventListener("resize", () => {
+    width = canvas.parentElement.clientWidth;
+    height = canvas.parentElement.clientHeight;
+    canvas.width = width;
+    canvas.height = height;
+  });
+
+  // Fetch graph data from backend
+  const res = await fetch("/api/graph");
+  const graphData = await res.json();
+  const rawNodes = graphData.nodes || [];
+  const rawLinks = graphData.links || [];
+
+  // Color palette for DSU community clusters (Warm Terracotta, Sandstone Gold, Amber, Forest, Bronze)
+  const clusterColors = [
+    "#8B263E", "#C59B27", "#D97706", "#2D7D46",
+    "#B45309", "#9F1239", "#0F766E", "#78350F"
+  ];
+
+  // Initialize node physics positions in circle
+  const nodes = rawNodes.map((n, i) => {
+    const angle = (i / rawNodes.length) * Math.PI * 2;
+    const r = Math.min(width, height) * 0.32;
+    return {
+      ...n,
+      x: width / 2 + r * Math.cos(angle) + (Math.random() - 0.5) * 40,
+      y: height / 2 + r * Math.sin(angle) + (Math.random() - 0.5) * 40,
+      vx: 0,
+      vy: 0,
+      radius: Math.max(16, Math.min(32, 16 + (n.degree * 2.5))),
+      color: clusterColors[n.community % clusterColors.length]
+    };
+  });
+
+  const nodeMap = new Map();
+  nodes.forEach(n => nodeMap.set(n.id, n));
+
+  const links = rawLinks.map(l => ({
+    source: nodeMap.get(l.source),
+    target: nodeMap.get(l.target)
+  })).filter(l => l.source && l.target);
+
+  let selectedNode = null;
+  let highlightedPath = [];
+  let showLabels = true;
+  let draggingNode = null;
+  let isDragging = false;
+
+  // Simple, high-performance Force-Directed Simulation
+  function tick() {
+    const repulsion = 1400;
+    const springLength = 110;
+    const springK = 0.045;
+    const damping = 0.88;
+    const centerGravity = 0.025;
+
+    // Repulsion between all node pairs (Coulomb's Law)
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[j].x - nodes[i].x;
+        const dy = nodes[j].y - nodes[i].y;
+        const distSq = dx * dx + dy * dy || 1;
+        const dist = Math.sqrt(distSq);
+        const force = repulsion / distSq;
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+
+        nodes[i].vx -= fx;
+        nodes[i].vy -= fy;
+        nodes[j].vx += fx;
+        nodes[j].vy += fy;
+      }
+    }
+
+    // Spring attraction along edges (Hooke's Law)
+    links.forEach(l => {
+      const dx = l.target.x - l.source.x;
+      const dy = l.target.y - l.source.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      const force = (dist - springLength) * springK;
+      const fx = (dx / dist) * force;
+      const fy = (dy / dist) * force;
+
+      l.source.vx += fx;
+      l.source.vy += fy;
+      l.target.vx -= fx;
+      l.target.vy -= fy;
+    });
+
+    // Center gravity and velocity update
+    nodes.forEach(n => {
+      if (n !== draggingNode) {
+        n.vx += (width / 2 - n.x) * centerGravity;
+        n.vy += (height / 2 - n.y) * centerGravity;
+        n.vx *= damping;
+        n.vy *= damping;
+        n.x += n.vx;
+        n.y += n.vy;
+
+        // Bounding box clamp
+        n.x = Math.max(n.radius + 10, Math.min(width - n.radius - 10, n.x));
+        n.y = Math.max(n.radius + 10, Math.min(height - n.radius - 10, n.y));
+      }
+    });
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw background grid lines
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
+    ctx.lineWidth = 1;
+    const gridStep = 40;
+    for (let x = 0; x < width; x += gridStep) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+      ctx.stroke();
+    }
+    for (let y = 0; y < height; y += gridStep) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+
+    // Draw Links
+    links.forEach(l => {
+      const isPathEdge = isEdgeInPath(l.source.id, l.target.id);
+      ctx.beginPath();
+      ctx.moveTo(l.source.x, l.source.y);
+      ctx.lineTo(l.target.x, l.target.y);
+
+      if (isPathEdge) {
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 4;
+        ctx.shadowColor = "#f59e0b";
+        ctx.shadowBlur = 12;
+      } else {
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.lineWidth = 1.5;
+        ctx.shadowBlur = 0;
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    });
+
+    // Draw Nodes
+    nodes.forEach(n => {
+      const isSelected = selectedNode && selectedNode.id === n.id;
+      const isSelf = n.id === currentUsername;
+      const inPath = highlightedPath.includes(n.id);
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+
+      if (isSelf) {
+        ctx.fillStyle = "#E5A93C";
+        ctx.shadowColor = "#C59B27";
+        ctx.shadowBlur = 18;
+      } else if (inPath) {
+        ctx.fillStyle = "#EF4444";
+        ctx.shadowColor = "#8B263E";
+        ctx.shadowBlur = 16;
+      } else {
+        ctx.fillStyle = n.color;
+        ctx.shadowBlur = isSelected ? 14 : 0;
+        ctx.shadowColor = n.color;
+      }
+      ctx.fill();
+
+      // Border ring
+      ctx.lineWidth = isSelected ? 3 : (isSelf ? 2.5 : 1.5);
+      ctx.strokeStyle = isSelected ? "#ffffff" : (isSelf ? "#FDE68A" : "rgba(255, 255, 255, 0.7)");
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Label
+      if (showLabels || isSelected || isSelf) {
+        ctx.font = isSelf ? "bold 13px system-ui" : "12px system-ui";
+        ctx.fillStyle = isSelf ? "#FDE68A" : "#FAF7F2";
+        ctx.textAlign = "center";
+        ctx.fillText(n.id === currentUsername ? "You (@" + n.id + ")" : "@" + n.id, n.x, n.y + n.radius + 16);
+      }
+    });
+
+    tick();
+    requestAnimationFrame(render);
+  }
+
+  function isEdgeInPath(u, v) {
+    if (highlightedPath.length < 2) return false;
+    for (let i = 0; i < highlightedPath.length - 1; i++) {
+      const a = highlightedPath[i];
+      const b = highlightedPath[i + 1];
+      if ((a === u && b === v) || (a === v && b === u)) return true;
+    }
+    return false;
+  }
+
+  // Find shortest path BFS on client
+  function computeBFSPath(src, dst) {
+    if (src === dst) return [src];
+    const adj = new Map();
+    links.forEach(l => {
+      if (!adj.has(l.source.id)) adj.set(l.source.id, []);
+      if (!adj.has(l.target.id)) adj.set(l.target.id, []);
+      adj.get(l.source.id).push(l.target.id);
+      adj.get(l.target.id).push(l.source.id);
+    });
+
+    const queue = [src];
+    const parent = new Map();
+    parent.set(src, null);
+
+    while (queue.length > 0) {
+      const curr = queue.shift();
+      if (curr === dst) {
+        const path = [];
+        let step = dst;
+        while (step !== null) {
+          path.push(step);
+          step = parent.get(step);
+        }
+        return path.reverse();
+      }
+      const neighbors = adj.get(curr) || [];
+      for (const nb of neighbors) {
+        if (!parent.has(nb)) {
+          parent.set(nb, curr);
+          queue.push(nb);
+        }
+      }
+    }
+    return [];
+  }
+
+  // Click & Drag interactions
+  function getNodeAt(x, y) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      const dx = x - n.x;
+      const dy = y - n.y;
+      if (dx * dx + dy * dy <= (n.radius + 4) * (n.radius + 4)) {
+        return n;
+      }
+    }
+    return null;
+  }
+
+  canvas.addEventListener("mousedown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const node = getNodeAt(x, y);
+
+    if (node) {
+      draggingNode = node;
+      isDragging = true;
+      selectedNode = node;
+
+      // Compute BFS path from current user to clicked student
+      highlightedPath = computeBFSPath(currentUsername, node.id);
+
+      // Update HUD
+      const hops = highlightedPath.length > 1 ? (highlightedPath.length - 1) : 0;
+      let degreeLabel = (hops === 1) ? "1st Degree" : (hops === 2 ? "2nd Degree" : (hops > 0 ? hops + "th Degree" : "Disconnected"));
+      if (node.id === currentUsername) degreeLabel = "Self";
+
+      hudContent.innerHTML = `
+        <div style="margin-bottom:8px;">
+          <strong style="font-size:1.1rem; color:#fff;">@${node.id}</strong>
+          <span style="font-size:0.75rem; color:#a78bfa; display:block;">Community Cluster #${node.community + 1}</span>
+        </div>
+        <div style="font-size:0.85rem; color:#e2e8f0; line-height:1.5; margin-bottom:10px;">
+          <div>Connections: <strong>${node.degree}</strong></div>
+          <div>Network Distance: <strong style="color:#fbbf24;">${degreeLabel}</strong></div>
+          ${highlightedPath.length > 1 ? '<div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">Chain: ' + highlightedPath.map(h => '@' + h).join(' ➔ ') + '</div>' : ''}
+        </div>
+        <a href="/students/${node.id}" style="display:inline-block; background:#6366f1; color:#fff; padding:4px 12px; border-radius:12px; font-size:0.8rem; text-decoration:none;">View Full Profile ➔</a>
+      `;
+    }
+  });
+
+  canvas.addEventListener("mousemove", (e) => {
+    if (isDragging && draggingNode) {
+      const rect = canvas.getBoundingClientRect();
+      draggingNode.x = e.clientX - rect.left;
+      draggingNode.y = e.clientY - rect.top;
+    }
+  });
+
+  window.addEventListener("mouseup", () => {
+    isDragging = false;
+    draggingNode = null;
+  });
+
+  // Controls
+  document.getElementById("btnCenterMe").addEventListener("click", () => {
+    const meNode = nodeMap.get(currentUsername);
+    if (meNode) {
+      meNode.x = width / 2;
+      meNode.y = height / 2;
+      meNode.vx = 0;
+      meNode.vy = 0;
+    }
+  });
+
+  document.getElementById("btnResetSimulation").addEventListener("click", () => {
+    nodes.forEach((n, i) => {
+      const angle = (i / nodes.length) * Math.PI * 2;
+      const r = Math.min(width, height) * 0.32;
+      n.x = width / 2 + r * Math.cos(angle);
+      n.y = height / 2 + r * Math.sin(angle);
+      n.vx = (Math.random() - 0.5) * 8;
+      n.vy = (Math.random() - 0.5) * 8;
+    });
+  });
+
+  document.getElementById("btnToggleLabels").addEventListener("click", () => {
+    showLabels = !showLabels;
+  });
+
+  render();
+});
+</script>
+{% endblock %}

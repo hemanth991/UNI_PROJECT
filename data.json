@@ -1,0 +1,1083 @@
+{
+  "users": [
+    {
+      "username": "hemanth_cu_250",
+      "salt": "94369895642d2cac13d2f52cef292419",
+      "pw_hash": "a4e6bd3ba2084bda9b617f83a4304fb21a2ab9ac06d2fa305bcac40e49bebd03",
+      "name": "HEMANTH RAJ B V",
+      "programme": "Electrical & Computer Science",
+      "year": "2",
+      "bio": "Passionate about embedded systems, 3D modelling, PCB design, and full-stack algorithms.",
+      "skills": [
+        "Python",
+        "Java",
+        "C++",
+        "SQL",
+        "HTML",
+        "Figma",
+        "Verilog",
+        "3D Modelling",
+        "PCB Design"
+      ]
+    },
+    {
+      "username": "stormbreaker",
+      "salt": "de470f69d0a5d1eeac24f88b8e5a52f1",
+      "pw_hash": "2c1a7348d6523b8f00ae7ab5d734b8fd58bb3b2aae40980ba9ac4f39931a1f1c",
+      "name": "Prajwal A Gowda",
+      "programme": "Electrical & Electronics",
+      "year": "2",
+      "bio": "Building robotics prototypes, IoT nodes, and low-latency microcontrollers.",
+      "skills": [
+        "Python",
+        "Arduino",
+        "C",
+        "IoT",
+        "Robotics"
+      ]
+    },
+    {
+      "username": "kitty",
+      "salt": "d216dffc77600ecc57f38ce4e8e96161",
+      "pw_hash": "5fdf2f69b155b3850a8cef905bc6711212caab9e3ea77698bf4e18e8ee7ce6e5",
+      "name": "Priya Sharma",
+      "programme": "Computer Science (AI)",
+      "year": "2",
+      "bio": "Exploring neural networks, computer vision, and graph theory.",
+      "skills": [
+        "Python",
+        "C++",
+        "PyTorch",
+        "OpenCV",
+        "Algorithms"
+      ]
+    },
+    {
+      "username": "legend",
+      "salt": "bb66016e342d24f6e929707d9525b28f",
+      "pw_hash": "2eaff1e7522ed785cc8ef8b4eb19e048cfa32ae33cb4d98082acdb8649091953",
+      "name": "Rahul Verma",
+      "programme": "Electronics & VLSI",
+      "year": "2",
+      "bio": "Circuits enthusiast, signal processing, and FPGA development.",
+      "skills": [
+        "Circuits",
+        "Sensors",
+        "Verilog",
+        "Python",
+        "MATLAB"
+      ]
+    },
+    {
+      "username": "asha",
+      "salt": "d2d87223aa7d7ca387b72a34a5ecf218",
+      "pw_hash": "6f66ac3a0e483c7cdc126b4fb82522c6f0f8b4d4f915e1bc73f460001054f612",
+      "name": "Asha Rao",
+      "programme": "Computer Science (AI)",
+      "year": "2",
+      "bio": "Focusing on graph algorithms and finding the most efficient routes on campus.",
+      "skills": [
+        "Python",
+        "Graphs",
+        "Algorithms",
+        "Data Science"
+      ]
+    },
+    {
+      "username": "dev",
+      "salt": "921b69bf05e379c60f9fba0eb6a15cd6",
+      "pw_hash": "41227b3201330819dfe044f7ddbe77e169a665a821be65fed3fa1ce5bc6a69ca",
+      "name": "Dev Shah",
+      "programme": "Electronics & Computer Science",
+      "year": "2",
+      "bio": "I like making small embedded gadgets beep, blink, and communicate wirelessly.",
+      "skills": [
+        "Arduino",
+        "C",
+        "Circuits",
+        "Robotics"
+      ]
+    },
+    {
+      "username": "meera",
+      "salt": "91022bc34859934c77b031204af728ad",
+      "pw_hash": "d075d052aeefa8f9f3347fb0faf1cda8f1c2f26e4bf952e174750f640654e3e9",
+      "name": "Meera Nair",
+      "programme": "Computer Science (AI)",
+      "year": "3",
+      "bio": "Developing indexing tools and prefix tries for academic notes retrieval.",
+      "skills": [
+        "Python",
+        "Search",
+        "NLP",
+        "Flask",
+        "Data Structures"
+      ]
+    },
+    {
+      "username": "kabir",
+      "salt": "cf40816abdd0a571f4dc9494347bb82a",
+      "pw_hash": "5dde3e11598a6c750fbbcd86c2bf70fc15d2e2085256dd73d1d49365cd6124c3",
+      "name": "Kabir Bose",
+      "programme": "Electronics & VLSI",
+      "year": "2",
+      "bio": "Calibrating smart soil sensors and weather station telemetry nodes.",
+      "skills": [
+        "Sensors",
+        "C",
+        "Hardware",
+        "Circuits"
+      ]
+    },
+    {
+      "username": "leela",
+      "salt": "cb980525a864fcbc5ba172aa3cf6d8b6",
+      "pw_hash": "4a4ff98ed0f4bbabe0632263cf20c8ef1f263ae435b776d481220a06e55ab8fa",
+      "name": "Leela Iyer",
+      "programme": "Computer Science (AI)",
+      "year": "1",
+      "bio": "First year student learning modern web engineering and design systems.",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "UI/UX",
+        "Figma"
+      ]
+    },
+    {
+      "username": "ravi",
+      "salt": "33037e40cc6cad7e79b21281acdcb208",
+      "pw_hash": "3719c723c03c4341d16739cad11080bba329a377670fc697f1d6934b46629dc8",
+      "name": "Ravi Menon",
+      "programme": "Electronics & Computer Science",
+      "year": "2",
+      "bio": "Designing precision digital timers and lab instruments.",
+      "skills": [
+        "Circuits",
+        "Electronics",
+        "PCB Design",
+        "C"
+      ]
+    },
+    {
+      "username": "prajwal_123",
+      "salt": "d0faeef33f5b2e729b9f1b5bc5a99128",
+      "pw_hash": "1d12ca0034f510f8230edfdde1bb0234fe5a18f28c6c1622f2871072f2c649bb",
+      "name": "Prajwal A Gowda",
+      "programme": "Electrical and Computer science",
+      "year": "2",
+      "bio": "",
+      "skills": [
+        "python",
+        "java",
+        "c",
+        "c++",
+        "sql",
+        "html",
+        "figma",
+        "verilog",
+        "3d modelling",
+        "pcb design."
+      ]
+    }
+  ],
+  "graph": {
+    "hemanth_cu_250": [
+      "asha",
+      "dev",
+      "kitty",
+      "legend",
+      "stormbreaker"
+    ],
+    "asha": [
+      "dev",
+      "hemanth_cu_250",
+      "meera"
+    ],
+    "dev": [
+      "asha",
+      "hemanth_cu_250",
+      "kabir"
+    ],
+    "kitty": [
+      "hemanth_cu_250",
+      "legend",
+      "meera"
+    ],
+    "legend": [
+      "hemanth_cu_250",
+      "kitty"
+    ],
+    "stormbreaker": [
+      "hemanth_cu_250"
+    ],
+    "meera": [
+      "asha",
+      "kabir",
+      "kitty"
+    ],
+    "kabir": [
+      "dev",
+      "leela",
+      "meera"
+    ],
+    "leela": [
+      "kabir"
+    ],
+    "ravi": [],
+    "prajwal_123": []
+  },
+  "requests": {
+    "asha": [
+      "ravi"
+    ],
+    "meera": [
+      "stormbreaker"
+    ],
+    "hemanth_cu_250": [
+      "ravi"
+    ]
+  },
+  "posts": {
+    "next_id": 7,
+    "next_comment_id": 6,
+    "posts": {
+      "dev": [
+        {
+          "id": 4,
+          "author": "dev",
+          "text": "Lab timer prototype v2 is assembled. Fixed the inductive kickback bug on the buzzer with a flyback diode. Next step is state persistence in EEPROM. #Circuits #Hardware",
+          "timestamp": 1795711143.8247871,
+          "image_path": null,
+          "likes": [
+            "hemanth_cu_250"
+          ],
+          "reactions": {
+            "hemanth_cu_250": "idea"
+          },
+          "tags": [
+            "circuits",
+            "hardware"
+          ],
+          "comments": []
+        }
+      ],
+      "hemanth_cu_250": [
+        {
+          "id": 1,
+          "author": "hemanth_cu_250",
+          "text": "Finished routing the 4-layer PCB for our autonomous campus rover! Tested motor drivers, buck converters, and CAN bus transceiver traces. 3D printed the custom chassis bracket yesterday. #Robotics #Hardware #Circuits",
+          "timestamp": 1795711141.561457,
+          "image_path": null,
+          "likes": [
+            "asha",
+            "dev",
+            "kitty",
+            "legend",
+            "stormbreaker"
+          ],
+          "reactions": {
+            "stormbreaker": "rocket",
+            "kitty": "idea",
+            "legend": "like",
+            "dev": "applause",
+            "asha": "like"
+          },
+          "tags": [
+            "robotics",
+            "hardware",
+            "circuits"
+          ],
+          "comments": [
+            {
+              "id": 1,
+              "author": "dev",
+              "text": "That 4-layer stackup looks super clean! What trace width did you use for the 5V power bus?",
+              "timestamp": 1795711150.394802,
+              "parent_id": null,
+              "replies": [
+                {
+                  "id": 2,
+                  "author": "hemanth_cu_250",
+                  "text": "Used 40 mil traces on the top power plane layer with 2 oz copper weight to handle the inrush current of both stepper drivers.",
+                  "timestamp": 1795711151.1085732,
+                  "parent_id": 1,
+                  "replies": [
+                    {
+                      "id": 3,
+                      "author": "stormbreaker",
+                      "text": "Smart move on the 2 oz copper. Let me know when you run the dyno test on the chassis!",
+                      "timestamp": 1795711151.7334785,
+                      "parent_id": 2,
+                      "replies": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kabir": [
+        {
+          "id": 6,
+          "author": "kabir",
+          "text": "Calibrated capacitive soil moisture sensors against gravimetric soil samples in the botany courtyard. Nonlinear curve fitting gave an R^2 of 0.984. #Sensors #Data",
+          "timestamp": 1795711145.3305447,
+          "image_path": null,
+          "likes": [],
+          "reactions": {},
+          "tags": [
+            "sensors",
+            "data"
+          ],
+          "comments": []
+        }
+      ],
+      "kitty": [
+        {
+          "id": 5,
+          "author": "kitty",
+          "text": "Trained a lightweight MobileNetV3 on the edge camera dataset. Reached 94.2% precision on campus student badge detection with 45 FPS on Raspberry Pi 4. #AI #ComputerVision",
+          "timestamp": 1795711144.5157259,
+          "image_path": null,
+          "likes": [],
+          "reactions": {},
+          "tags": [
+            "ai",
+            "computervision"
+          ],
+          "comments": []
+        }
+      ],
+      "meera": [
+        {
+          "id": 3,
+          "author": "meera",
+          "text": "Implemented a Trie (Prefix Tree) for indexing Chanakya course notes! Sub-millisecond lookup across 5,000 lecture slides. Looking for sample handwritten notes to test OCR integration. #DSA #Algorithms",
+          "timestamp": 1795711143.0473313,
+          "image_path": null,
+          "likes": [
+            "asha"
+          ],
+          "reactions": {
+            "asha": "like"
+          },
+          "tags": [
+            "dsa",
+            "algorithms"
+          ],
+          "comments": [
+            {
+              "id": 4,
+              "author": "asha",
+              "text": "I can share my CSAI algorithms and graph notes for your test corpus!",
+              "timestamp": 1795711152.3811357,
+              "parent_id": null,
+              "replies": [
+                {
+                  "id": 5,
+                  "author": "meera",
+                  "text": "Awesome! Sending you a file transfer link on the DSA group wall.",
+                  "timestamp": 1795711153.0844185,
+                  "parent_id": 4,
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "stormbreaker": [
+        {
+          "id": 2,
+          "author": "stormbreaker",
+          "text": "Benchmarked ESP32 mesh nodes with MQTT telemetry. Latency dropped to under 18ms across 6 hop relays in the engineering wing corridor. #IoT #Embedded",
+          "timestamp": 1795711142.3115573,
+          "image_path": null,
+          "likes": [],
+          "reactions": {},
+          "tags": [
+            "iot",
+            "embedded"
+          ],
+          "comments": []
+        }
+      ]
+    },
+    "bookmarks": {
+      "hemanth_cu_250": [
+        3,
+        5
+      ]
+    }
+  },
+  "notifications": {
+    "stormbreaker": [
+      {
+        "id": 40,
+        "user": "stormbreaker",
+        "kind": "group",
+        "message": "@hemanth_cu_250 posted in group 'Hardware & Robotics Lab'",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": 1,
+        "timestamp": 1795711153.7346735,
+        "read": false
+      },
+      {
+        "id": 1,
+        "user": "stormbreaker",
+        "kind": "request",
+        "message": "@hemanth_cu_250 sent you a connection request",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711122.9469147,
+        "read": false
+      }
+    ],
+    "hemanth_cu_250": [
+      {
+        "id": 52,
+        "user": "hemanth_cu_250",
+        "kind": "request",
+        "message": "@prajwal_123 sent you a connection request",
+        "actor": "prajwal_123",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795712345.821117,
+        "read": false
+      },
+      {
+        "id": 48,
+        "user": "hemanth_cu_250",
+        "kind": "group",
+        "message": "@asha posted in group 'DSA Study Circle'",
+        "actor": "asha",
+        "post_id": null,
+        "group_id": 2,
+        "timestamp": 1795711155.038601,
+        "read": false
+      },
+      {
+        "id": 44,
+        "user": "hemanth_cu_250",
+        "kind": "group",
+        "message": "@stormbreaker posted in group 'Hardware & Robotics Lab'",
+        "actor": "stormbreaker",
+        "post_id": null,
+        "group_id": 1,
+        "timestamp": 1795711154.3451266,
+        "read": false
+      },
+      {
+        "id": 35,
+        "user": "hemanth_cu_250",
+        "kind": "comment",
+        "message": "@stormbreaker replied to your comment on post #1",
+        "actor": "stormbreaker",
+        "post_id": 1,
+        "group_id": null,
+        "timestamp": 1795711151.733521,
+        "read": false
+      },
+      {
+        "id": 33,
+        "user": "hemanth_cu_250",
+        "kind": "comment",
+        "message": "@dev commented on your post #1",
+        "actor": "dev",
+        "post_id": 1,
+        "group_id": null,
+        "timestamp": 1795711150.3948715,
+        "read": false
+      },
+      {
+        "id": 32,
+        "user": "hemanth_cu_250",
+        "kind": "like",
+        "message": "@asha reacted ❤️ to your post #1",
+        "actor": "asha",
+        "post_id": 1,
+        "group_id": null,
+        "timestamp": 1795711149.1568098,
+        "read": false
+      },
+      {
+        "id": 31,
+        "user": "hemanth_cu_250",
+        "kind": "like",
+        "message": "@dev reacted 👏 to your post #1",
+        "actor": "dev",
+        "post_id": 1,
+        "group_id": null,
+        "timestamp": 1795711148.4141562,
+        "read": false
+      },
+      {
+        "id": 30,
+        "user": "hemanth_cu_250",
+        "kind": "like",
+        "message": "@legend reacted ❤️ to your post #1",
+        "actor": "legend",
+        "post_id": 1,
+        "group_id": null,
+        "timestamp": 1795711147.610698,
+        "read": false
+      },
+      {
+        "id": 29,
+        "user": "hemanth_cu_250",
+        "kind": "like",
+        "message": "@kitty reacted 💡 to your post #1",
+        "actor": "kitty",
+        "post_id": 1,
+        "group_id": null,
+        "timestamp": 1795711146.7832215,
+        "read": false
+      },
+      {
+        "id": 28,
+        "user": "hemanth_cu_250",
+        "kind": "like",
+        "message": "@stormbreaker reacted 🚀 to your post #1",
+        "actor": "stormbreaker",
+        "post_id": 1,
+        "group_id": null,
+        "timestamp": 1795711146.0376568,
+        "read": false
+      },
+      {
+        "id": 25,
+        "user": "hemanth_cu_250",
+        "kind": "request",
+        "message": "@ravi sent you a connection request",
+        "actor": "ravi",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711139.994083,
+        "read": false
+      },
+      {
+        "id": 10,
+        "user": "hemanth_cu_250",
+        "kind": "request",
+        "message": "@dev accepted your connection request",
+        "actor": "dev",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711129.2701302,
+        "read": false
+      },
+      {
+        "id": 8,
+        "user": "hemanth_cu_250",
+        "kind": "request",
+        "message": "@asha accepted your connection request",
+        "actor": "asha",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711127.7652354,
+        "read": false
+      },
+      {
+        "id": 6,
+        "user": "hemanth_cu_250",
+        "kind": "request",
+        "message": "@legend accepted your connection request",
+        "actor": "legend",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711126.4774563,
+        "read": false
+      },
+      {
+        "id": 4,
+        "user": "hemanth_cu_250",
+        "kind": "request",
+        "message": "@kitty accepted your connection request",
+        "actor": "kitty",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711124.9985805,
+        "read": false
+      },
+      {
+        "id": 2,
+        "user": "hemanth_cu_250",
+        "kind": "request",
+        "message": "@stormbreaker accepted your connection request",
+        "actor": "stormbreaker",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711123.5378795,
+        "read": false
+      }
+    ],
+    "kitty": [
+      {
+        "id": 49,
+        "user": "kitty",
+        "kind": "group",
+        "message": "@asha posted in group 'DSA Study Circle'",
+        "actor": "asha",
+        "post_id": null,
+        "group_id": 2,
+        "timestamp": 1795711155.0386074,
+        "read": false
+      },
+      {
+        "id": 24,
+        "user": "kitty",
+        "kind": "request",
+        "message": "@meera accepted your connection request",
+        "actor": "meera",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711139.2453434,
+        "read": false
+      },
+      {
+        "id": 22,
+        "user": "kitty",
+        "kind": "request",
+        "message": "@legend accepted your connection request",
+        "actor": "legend",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711137.8878436,
+        "read": false
+      },
+      {
+        "id": 3,
+        "user": "kitty",
+        "kind": "request",
+        "message": "@hemanth_cu_250 sent you a connection request",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711124.2793124,
+        "read": false
+      }
+    ],
+    "legend": [
+      {
+        "id": 45,
+        "user": "legend",
+        "kind": "group",
+        "message": "@stormbreaker posted in group 'Hardware & Robotics Lab'",
+        "actor": "stormbreaker",
+        "post_id": null,
+        "group_id": 1,
+        "timestamp": 1795711154.3451335,
+        "read": false
+      },
+      {
+        "id": 41,
+        "user": "legend",
+        "kind": "group",
+        "message": "@hemanth_cu_250 posted in group 'Hardware & Robotics Lab'",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": 1,
+        "timestamp": 1795711153.7346792,
+        "read": false
+      },
+      {
+        "id": 21,
+        "user": "legend",
+        "kind": "request",
+        "message": "@kitty sent you a connection request",
+        "actor": "kitty",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711137.17316,
+        "read": false
+      },
+      {
+        "id": 5,
+        "user": "legend",
+        "kind": "request",
+        "message": "@hemanth_cu_250 sent you a connection request",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711125.6565866,
+        "read": false
+      }
+    ],
+    "asha": [
+      {
+        "id": 38,
+        "user": "asha",
+        "kind": "comment",
+        "message": "@meera replied to your comment on post #3",
+        "actor": "meera",
+        "post_id": 3,
+        "group_id": null,
+        "timestamp": 1795711153.0844703,
+        "read": false
+      },
+      {
+        "id": 26,
+        "user": "asha",
+        "kind": "request",
+        "message": "@ravi sent you a connection request",
+        "actor": "ravi",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711140.039374,
+        "read": false
+      },
+      {
+        "id": 14,
+        "user": "asha",
+        "kind": "request",
+        "message": "@meera accepted your connection request",
+        "actor": "meera",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711132.1841176,
+        "read": false
+      },
+      {
+        "id": 12,
+        "user": "asha",
+        "kind": "request",
+        "message": "@dev accepted your connection request",
+        "actor": "dev",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711130.88124,
+        "read": false
+      },
+      {
+        "id": 7,
+        "user": "asha",
+        "kind": "request",
+        "message": "@hemanth_cu_250 sent you a connection request",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711127.1163166,
+        "read": false
+      }
+    ],
+    "dev": [
+      {
+        "id": 51,
+        "user": "dev",
+        "kind": "like",
+        "message": "@hemanth_cu_250 reacted 💡 to your post #4",
+        "actor": "hemanth_cu_250",
+        "post_id": 4,
+        "group_id": null,
+        "timestamp": 1795711174.4759302,
+        "read": false
+      },
+      {
+        "id": 47,
+        "user": "dev",
+        "kind": "group",
+        "message": "@asha posted in group 'DSA Study Circle'",
+        "actor": "asha",
+        "post_id": null,
+        "group_id": 2,
+        "timestamp": 1795711155.0385854,
+        "read": false
+      },
+      {
+        "id": 43,
+        "user": "dev",
+        "kind": "group",
+        "message": "@stormbreaker posted in group 'Hardware & Robotics Lab'",
+        "actor": "stormbreaker",
+        "post_id": null,
+        "group_id": 1,
+        "timestamp": 1795711154.3451083,
+        "read": false
+      },
+      {
+        "id": 39,
+        "user": "dev",
+        "kind": "group",
+        "message": "@hemanth_cu_250 posted in group 'Hardware & Robotics Lab'",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": 1,
+        "timestamp": 1795711153.7346566,
+        "read": false
+      },
+      {
+        "id": 34,
+        "user": "dev",
+        "kind": "comment",
+        "message": "@hemanth_cu_250 replied to your comment on post #1",
+        "actor": "hemanth_cu_250",
+        "post_id": 1,
+        "group_id": null,
+        "timestamp": 1795711151.1086318,
+        "read": false
+      },
+      {
+        "id": 16,
+        "user": "dev",
+        "kind": "request",
+        "message": "@kabir accepted your connection request",
+        "actor": "kabir",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711133.4974844,
+        "read": false
+      },
+      {
+        "id": 11,
+        "user": "dev",
+        "kind": "request",
+        "message": "@asha sent you a connection request",
+        "actor": "asha",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711130.1847603,
+        "read": false
+      },
+      {
+        "id": 9,
+        "user": "dev",
+        "kind": "request",
+        "message": "@hemanth_cu_250 sent you a connection request",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711128.5746422,
+        "read": false
+      }
+    ],
+    "meera": [
+      {
+        "id": 50,
+        "user": "meera",
+        "kind": "group",
+        "message": "@asha posted in group 'DSA Study Circle'",
+        "actor": "asha",
+        "post_id": null,
+        "group_id": 2,
+        "timestamp": 1795711155.0386121,
+        "read": false
+      },
+      {
+        "id": 37,
+        "user": "meera",
+        "kind": "comment",
+        "message": "@asha commented on your post #3",
+        "actor": "asha",
+        "post_id": 3,
+        "group_id": null,
+        "timestamp": 1795711152.3812451,
+        "read": false
+      },
+      {
+        "id": 36,
+        "user": "meera",
+        "kind": "like",
+        "message": "@asha reacted ❤️ to your post #3",
+        "actor": "asha",
+        "post_id": 3,
+        "group_id": null,
+        "timestamp": 1795711152.364322,
+        "read": false
+      },
+      {
+        "id": 27,
+        "user": "meera",
+        "kind": "request",
+        "message": "@stormbreaker sent you a connection request",
+        "actor": "stormbreaker",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711140.734237,
+        "read": false
+      },
+      {
+        "id": 23,
+        "user": "meera",
+        "kind": "request",
+        "message": "@kitty sent you a connection request",
+        "actor": "kitty",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711138.5208895,
+        "read": false
+      },
+      {
+        "id": 18,
+        "user": "meera",
+        "kind": "request",
+        "message": "@kabir accepted your connection request",
+        "actor": "kabir",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711135.0682087,
+        "read": false
+      },
+      {
+        "id": 13,
+        "user": "meera",
+        "kind": "request",
+        "message": "@asha sent you a connection request",
+        "actor": "asha",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711131.488275,
+        "read": false
+      }
+    ],
+    "kabir": [
+      {
+        "id": 46,
+        "user": "kabir",
+        "kind": "group",
+        "message": "@stormbreaker posted in group 'Hardware & Robotics Lab'",
+        "actor": "stormbreaker",
+        "post_id": null,
+        "group_id": 1,
+        "timestamp": 1795711154.3451393,
+        "read": false
+      },
+      {
+        "id": 42,
+        "user": "kabir",
+        "kind": "group",
+        "message": "@hemanth_cu_250 posted in group 'Hardware & Robotics Lab'",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": 1,
+        "timestamp": 1795711153.734684,
+        "read": false
+      },
+      {
+        "id": 20,
+        "user": "kabir",
+        "kind": "request",
+        "message": "@leela accepted your connection request",
+        "actor": "leela",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711136.541801,
+        "read": false
+      },
+      {
+        "id": 17,
+        "user": "kabir",
+        "kind": "request",
+        "message": "@meera sent you a connection request",
+        "actor": "meera",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711134.3559885,
+        "read": false
+      },
+      {
+        "id": 15,
+        "user": "kabir",
+        "kind": "request",
+        "message": "@dev sent you a connection request",
+        "actor": "dev",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711132.8520987,
+        "read": false
+      }
+    ],
+    "leela": [
+      {
+        "id": 19,
+        "user": "leela",
+        "kind": "request",
+        "message": "@kabir sent you a connection request",
+        "actor": "kabir",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795711135.8628511,
+        "read": false
+      }
+    ]
+  },
+  "groups": {
+    "1": {
+      "id": 1,
+      "name": "Hardware & Robotics Lab",
+      "description": "Collaborative space for circuit design, PCB layouts, robotics firmware, and 3D printing.",
+      "owner": "hemanth_cu_250",
+      "created_at": 1795711153.7212336,
+      "members": [
+        "dev",
+        "hemanth_cu_250",
+        "kabir",
+        "legend",
+        "stormbreaker"
+      ],
+      "wall": [
+        {
+          "id": 1,
+          "group_id": 1,
+          "author": "hemanth_cu_250",
+          "text": "Welcome everyone! Uploaded the Eagle and KiCad footprint libraries to the lab drive.",
+          "timestamp": 1795711153.734622,
+          "image_path": null,
+          "reply_to": null
+        },
+        {
+          "id": 2,
+          "group_id": 1,
+          "author": "stormbreaker",
+          "text": "Grabbed the footprints. I'll test the power supply board tonight.",
+          "timestamp": 1795711154.3450737,
+          "image_path": null,
+          "reply_to": 1
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "name": "DSA Study Circle",
+      "description": "Daily algorithm problem solving, graph theory, trees, and viva revision.",
+      "owner": "asha",
+      "created_at": 1795711155.0237744,
+      "members": [
+        "asha",
+        "dev",
+        "hemanth_cu_250",
+        "kitty",
+        "meera"
+      ],
+      "wall": [
+        {
+          "id": 3,
+          "group_id": 2,
+          "author": "asha",
+          "text": "Reviewing Breadth-First Search (BFS) and Dijkstra shortest path algorithms today at 4 PM in Seminar Hall 2.",
+          "timestamp": 1795711155.0385578,
+          "image_path": null,
+          "reply_to": null
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "name": "AI & Vision Guild",
+      "description": "Deep learning models, CNNs, Transformers, and embedded edge inferencing.",
+      "owner": "kitty",
+      "created_at": 1795711155.7192018,
+      "members": [
+        "hemanth_cu_250",
+        "kitty",
+        "leela",
+        "meera"
+      ],
+      "wall": []
+    }
+  }
+}

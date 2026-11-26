@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width:480px; margin: 30px auto;">
+  <div class="card" style="padding:32px 28px;">
+    <!-- Logo & Brand Header -->
+    <div style="text-align:center; margin-bottom:24px;">
+      <h1 class="page-title" style="font-size:1.8rem; margin:0 0 6px;">Chanakya Connect</h1>
+      <p style="color:var(--muted); font-size:0.92rem; margin:0;">
+        {{ "Create your student account" if signup else "Welcome back! Log in to your account" }}
+      </p>
+    </div>
+
+    <!-- Toggle Tabs -->
+    <div class="tabs" style="justify-content:center; margin-bottom:24px;">
+      <a href="{{ url_for('login') }}" class="tab {{ 'active' if not signup else '' }}">Log In</a>
+      <a href="{{ url_for('signup') }}" class="tab {{ 'active' if signup else '' }}">Sign Up</a>
+    </div>
+
+    {% if signup %}
+      <!-- Sign Up Form -->
+      <form method="post" action="{{ url_for('signup') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Username *</label>
+          <input
+            type="text"
+            name="username"
+            required
+            maxlength="24"
+            placeholder="e.g. hemanth_cu"
+            value="{{ form.get('username', '') }}"
+            style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+          >
+          <small style="color:var(--muted); font-size:0.75rem;">3-24 letters, numbers, or underscores.</small>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Password *</label>
+          <input
+            type="password"
+            name="password"
+            required
+            minlength="6"
+            placeholder="At least 6 characters"
+            style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+          >
+          <small style="color:var(--muted); font-size:0.75rem;">Hashed with PBKDF2-HMAC-SHA256.</small>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Full Name *</label>
+          <input
+            type="text"
+            name="name"
+            required
+            maxlength="60"
+            placeholder="Your full student name"
+            value="{{ form.get('name', '') }}"
+            style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+          >
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:12px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Programme *</label>
+            <input
+              type="text"
+              name="programme"
+              required
+              placeholder="e.g. EECS / CSAI"
+              value="{{ form.get('programme', '') }}"
+              style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+            >
+          </div>
+          <div>
+            <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Year</label>
+            <select name="year" style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); background:#fff;">
+              <option value="1">Year 1</option>
+              <option value="2" selected>Year 2</option>
+              <option value="3">Year 3</option>
+              <option value="4">Year 4</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Skills</label>
+          <input
+            type="text"
+            name="skills"
+            placeholder="e.g. Python, Verilog, C++, Circuits, Figma"
+            value="{{ form.get('skills', '') }}"
+            style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+          >
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Short Bio</label>
+          <textarea
+            name="bio"
+            rows="2"
+            maxlength="240"
+            placeholder="Brief intro..."
+            style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+          >{{ form.get('bio', '') }}</textarea>
+        </div>
+
+        <button class="button" style="width:100%; padding:11px;" type="submit">Create Student Account</button>
+      </form>
+    {% else %}
+      <!-- Log In Form -->
+      <form method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Username</label>
+          <input
+            type="text"
+            name="username"
+            required
+            placeholder="Enter username"
+            value="{{ form.get('username', '') }}"
+            style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+          >
+        </div>
+
+        <div style="margin-bottom:22px;">
+          <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Password</label>
+          <input
+            type="password"
+            name="password"
+            required
+            placeholder="Enter password"
+            style="width:100%; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius-sm);"
+          >
+        </div>
+
+        <button class="button" style="width:100%; padding:11px;" type="submit">Log In to Campus Connect</button>
+      </form>
+    {% endif %}
+
+    <!-- Demo Accounts Quick Card -->
+    <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border-light); font-size:0.82rem; color:var(--muted); text-align:center;">
+      <p style="margin:0 0 6px; font-weight:600;">Faculty / Evaluator Demo Accounts:</p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+        <span style="background:var(--wash); border:1px solid var(--border); padding:2px 8px; border-radius:4px;">hemanth_cu_250</span>
+        <span style="background:var(--wash); border:1px solid var(--border); padding:2px 8px; border-radius:4px;">stormbreaker</span>
+        <span style="background:var(--wash); border:1px solid var(--border); padding:2px 8px; border-radius:4px;">asha</span>
+        <span style="background:var(--wash); border:1px solid var(--border); padding:2px 8px; border-radius:4px;">meera</span>
+      </div>
+      <p style="margin:6px 0 0; font-size:0.75rem;">Password for all demo accounts: <strong>CampusDemo2026</strong></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% from "parts.html" import person, person_list, connection_buttons %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:20px;">
+  <div>
+    <h1 class="page-title">Student Network</h1>
+    <p class="page-subtitle">Manage graph connections, pending requests, and discover potential collaborators.</p>
+  </div>
+  <a class="button" href="{{ url_for('visual_graph') }}">Visual Network Graph ➔</a>
+</div>
+
+<div class="page-grid">
+  <!-- Left Column: Requests & Current Connections -->
+  <div>
+    <!-- Incoming Requests (FIFO Queue) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          Incoming Requests
+          <span class="count">{{ incoming|length }}</span>
+        </h2>
+        <small style="color:var(--muted);">First-In, First-Out Queue</small>
+      </div>
+
+      <ul class="network-list">
+        {% for username in incoming %}
+          <li class="network-item">
+            {{ person(username, users) }}
+            {{ connection_buttons(username, [("accept", "Accept"), ("reject", "Decline")], csrf, "network") }}
+          </li>
+        {% else %}
+          <li style="padding:12px 0; color:var(--muted); font-size:0.9rem;">No incoming requests right now.</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- Outgoing Sent Requests -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          Sent Requests
+          <span class="count">{{ outgoing|length }}</span>
+        </h2>
+      </div>
+
+      <ul class="network-list">
+        {% for username in outgoing %}
+          <li class="network-item">
+            {{ person(username, users) }}
+            {{ connection_buttons(username, [("cancel", "Cancel Request")], csrf, "network") }}
+          </li>
+        {% else %}
+          <li style="padding:12px 0; color:var(--muted); font-size:0.9rem;">No pending sent requests.</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- My Connections (Undirected Graph Edges) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          My Connections
+          <span class="count">{{ friends|length }}</span>
+        </h2>
+        <small style="color:var(--muted);">Graph Adjacency List</small>
+      </div>
+
+      <ul class="network-list">
+        {% for username in friends %}
+          <li class="network-item">
+            {{ person(username, users) }}
+            <div style="display:flex; gap:8px;">
+              <a class="button quiet sm" href="{{ url_for('profile', username=username) }}">View</a>
+              {{ connection_buttons(username, [("remove", "Remove")], csrf, "network") }}
+            </div>
+          </li>
+        {% else %}
+          <li style="padding:12px 0; color:var(--muted); font-size:0.9rem;">You have not connected with any students yet.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <!-- Right Column: People You May Know & Study Partners -->
+  <aside>
+    <!-- People You May Know (Jaccard Similarity) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">People You May Know</h2>
+        <span class="badge badge-primary">Jaccard Overlap</span>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+        Ranked by mutual friend overlap ratio: $\frac{|N(u) \cap N(v)|}{|N(u) \cup N(v)|}$
+      </p>
+
+      <ul class="network-list">
+        {% for candidate, score, mutual_count in suggestions %}
+          <li class="network-item">
+            {{ person(candidate, users) }}
+            <div style="text-align:right;">
+              <span class="badge badge-success">{{ (score * 100)|int }}% match</span>
+              <small style="display:block; color:var(--muted); font-size:0.75rem; margin-top:2px;">
+                {{ mutual_count }} mutual{{ '' if mutual_count == 1 else 's' }}
+              </small>
+              <form method="post" action="{{ url_for('connection_action', username=candidate) }}" style="margin-top:4px;">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <input type="hidden" name="source" value="network">
+                <button class="button sm" name="action" value="send" type="submit">+ Connect</button>
+              </form>
+            </div>
+          </li>
+        {% else %}
+          <li style="color:var(--muted); font-size:0.88rem; padding:8px 0;">No new suggestions available.</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- Study Partner Recommendations (Inverted Index) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Study Partners</h2>
+        <a href="{{ url_for('study_partners') }}" style="font-size:0.82rem;">View All ➔</a>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+        Classmates sharing complementary skills based on Inverted Index lookups.
+      </p>
+
+      <ul class="network-list">
+        {% for partner in study_partners %}
+          <li class="network-item">
+            {{ person(partner.username, users) }}
+            <span class="badge badge-primary">{{ partner.match_score }}% skill match</span>
+          </li>
+        {% else %}
+          <li style="color:var(--muted); font-size:0.88rem; padding:8px 0;">Add more skills to your profile to get matched!</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}

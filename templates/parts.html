@@ -1,0 +1,220 @@
+{# Reusable macros for Chanakya Connect #}
+
+{% macro person(username, users) %}
+  {% set u = users.get(username) %}
+  {% if u %}
+    <a class="person" href="{{ url_for('profile', username=username) }}">
+      <span class="avatar">{{ (u.name[0] if u.name else username[0])|upper }}</span>
+      <span>
+        <strong>{{ u.name or username }}</strong>
+        <small>@{{ username }} · {{ u.programme or "Chanakya Univ" }}</small>
+      </span>
+    </a>
+  {% else %}
+    <span class="person">
+      <span class="avatar">?</span>
+      <span><strong>@{{ username }}</strong></span>
+    </span>
+  {% endif %}
+{% endmacro %}
+
+
+{% macro person_list(usernames, users, empty_msg="No students found.") %}
+  <ul class="network-list">
+    {% for username in usernames %}
+      <li class="network-item">
+        {{ person(username, users) }}
+        <a class="button quiet sm" href="{{ url_for('profile', username=username) }}">View Profile</a>
+      </li>
+    {% else %}
+      <li style="padding: 12px 0; color: var(--muted); font-size: 0.9rem;">{{ empty_msg }}</li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+
+{% macro connection_buttons(username, actions, csrf, source="profile") %}
+  <form method="post" action="{{ url_for('connection_action', username=username) }}" class="network-actions">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="source" value="{{ source }}">
+    {% for action_val, label in actions %}
+      <button
+        name="action"
+        value="{{ action_val }}"
+        type="submit"
+        class="button sm {{ 'quiet' if action_val in ['cancel', 'reject', 'remove'] else '' }} {{ 'danger' if action_val == 'remove' else '' }}"
+      >
+        {{ label }}
+      </button>
+    {% endfor %}
+  </form>
+{% endmacro %}
+
+
+{% macro comment_thread(comment, post, users, viewer, csrf, source, level=0) %}
+  {% set author_obj = users.get(comment.author) %}
+  <div class="comment-node" id="comment-{{ comment.id }}">
+    <div class="comment-bubble">
+      <div class="comment-header">
+        <a href="{{ url_for('profile', username=comment.author) }}" style="font-weight:700; color:var(--ink);">
+          {{ author_obj.name if author_obj and author_obj.name else ('@' + comment.author) }}
+        </a>
+        <small style="color:var(--muted); font-size:0.75rem;">
+          Comment #{{ comment.id }}
+        </small>
+      </div>
+      <p class="comment-text">{{ comment.text }}</p>
+      <div class="comment-actions">
+        <button type="button" class="text-button" onclick="toggleReplyForm({{ comment.id }})">Reply ↵</button>
+      </div>
+
+      <!-- Inline reply form -->
+      <form
+        method="post"
+        action="{{ url_for('react_to_post', post_id=post.id) }}"
+        class="reply-form"
+        id="reply-form-{{ comment.id }}"
+      >
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="source" value="{{ source }}">
+        <input type="hidden" name="action" value="comment">
+        <input type="hidden" name="parent_id" value="{{ comment.id }}">
+        <input type="text" name="body" required maxlength="300" placeholder="Reply to @{{ comment.author }}...">
+        <button class="button sm" type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- Recursive DFS Traversal of Nested Comment Tree -->
+    {% if comment.replies %}
+      <div class="comment-replies">
+        {% for reply in comment.replies %}
+          {{ comment_thread(reply, post, users, viewer, csrf, source, level + 1) }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+
+{% macro post_card(post, users, viewer, csrf, source="feed", open_discussion=None) %}
+  {% set liked = viewer in post.likes %}
+  {% set user_reaction = post.reactions.get(viewer, "like") if liked else "" %}
+  {% set total_comments = post.comment_count() %}
+  {% set is_saved = is_bookmarked_fn(post.id) if (is_bookmarked_fn is defined and is_bookmarked_fn) else false %}
+  <article class="card post-card" id="post-{{ post.id }}">
+    <div class="post-header">
+      {{ person(post.author, users) }}
+      <span class="post-time">Post #{{ post.id }}</span>
+    </div>
+
+    <div class="post-body">{{ post.text }}</div>
+
+    {% if post.tags %}
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+        {% for tag in post.tags %}
+          <a class="skill-chip" href="{{ url_for('home', tag=tag) }}" style="font-size:0.75rem; color:var(--primary); font-weight:700;">
+            #{{ tag }}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if post.image_path %}
+      <div class="post-image">
+        <img src="/{{ post.image_path }}" alt="Post attachment" loading="lazy">
+      </div>
+    {% endif %}
+
+    <div class="post-actions">
+      <!-- Reactions Form -->
+      <form method="post" action="{{ url_for('react_to_post', post_id=post.id) }}" style="display:inline-flex; align-items:center; gap:4px;">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="source" value="{{ source }}">
+        <input type="hidden" name="author" value="{{ post.author }}">
+        
+        {% if liked %}
+          <button class="text-button" name="action" value="unlike" type="submit" title="Remove reaction">
+            <span class="heart liked">❤️</span>
+            <span class="action-count">{{ post.likes|length }}</span>
+          </button>
+        {% else %}
+          <button class="text-button" name="action" value="react" type="submit" title="Like / Support">
+            <input type="hidden" name="reaction" value="like">
+            <span class="heart">🤍</span>
+            <span class="action-count">{{ post.likes|length }}</span>
+          </button>
+        {% endif %}
+
+        <!-- Quick Idea / Milestone Reactions -->
+        <button class="text-button" name="action" value="react" type="submit" title="Mark as Innovative Idea">
+          <input type="hidden" name="reaction" value="idea">
+          <span style="font-size:1rem;">💡</span>
+        </button>
+        <button class="text-button" name="action" value="react" type="submit" title="Cheer Milestone">
+          <input type="hidden" name="reaction" value="rocket">
+          <span style="font-size:1rem;">🚀</span>
+        </button>
+      </form>
+
+      <!-- Comments Toggle -->
+      <a class="text-button" href="?discussion={{ post.id }}#post-{{ post.id }}">
+        <span>💬</span>
+        <span>Comments</span>
+        <span class="action-count">{{ total_comments }}</span>
+      </a>
+
+      <!-- Bookmark Reading List -->
+      <form method="post" action="{{ url_for('toggle_bookmark', post_id=post.id) }}" style="display:inline;">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="text-button" type="submit" title="{{ 'Remove from bookmarks' if is_saved else 'Save project to bookmarks' }}">
+          <span>{{ '🔖 Saved' if is_saved else '📑 Save' }}</span>
+        </button>
+      </form>
+
+      <!-- Delete Post (If Author) with ActionStack Undo -->
+      {% if viewer == post.author %}
+        <form
+          method="post"
+          action="{{ url_for('delete_post', post_id=post.id) }}"
+          style="display:inline; margin-left:auto;"
+          onsubmit="return confirm('Delete this update? You can undo this action.');"
+        >
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="next" value="{{ request.full_path }}">
+          <button class="text-button" style="color:var(--danger);" type="submit">Delete</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <!-- Threaded Discussion Tree -->
+    <details class="discussion-section" {% if open_discussion == post.id %}open{% endif %}>
+      <summary style="cursor:pointer; font-weight:600; font-size:0.9rem; color:var(--muted); margin-bottom:12px;">
+        {{ total_comments }} Discussion Response{{ '' if total_comments == 1 else 's' }}
+      </summary>
+
+      <!-- Top-Level Comment Form -->
+      <form method="post" action="{{ url_for('react_to_post', post_id=post.id) }}" style="display:flex; gap:8px; margin-bottom:16px;">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="source" value="{{ source }}">
+        <input type="hidden" name="author" value="{{ post.author }}">
+        <input type="hidden" name="action" value="comment">
+        <input
+          type="text"
+          name="body"
+          required
+          maxlength="300"
+          placeholder="Share constructive feedback or technical suggestions..."
+          style="flex:1; padding:8px 14px; border:1px solid var(--border); border-radius:var(--radius-full); font-size:0.9rem;"
+        >
+        <button class="button sm" type="submit">Post Comment</button>
+      </form>
+
+      <!-- Comment Tree Root Nodes -->
+      {% for comment in post.comments %}
+        {{ comment_thread(comment, post, users, viewer, csrf, source, 0) }}
+      {% else %}
+        <p style="color:var(--muted); font-size:0.88rem; margin:0;">No comments yet. Start the academic discussion!</p>
+      {% endfor %}
+    </details>
+  </article>
+{% endmacro %}

@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:20px;">
+  <div>
+    <h1 class="page-title">
+      Campus Network Analytics &amp; Infographics
+    </h1>
+    <p class="page-subtitle">
+      Real-time mathematical analysis of graph topology, degree centralities, and community clustering computed in memory.
+    </p>
+  </div>
+  <a class="button quiet sm" href="{{ url_for('visual_graph') }}">Open 2D Canvas Graph ➔</a>
+</div>
+
+<!-- Infographic Top Metrics Grid -->
+<div class="infographics-metric-grid">
+  <div class="metric-card">
+    <div class="metric-icon-wrap" style="background:var(--crimson-soft); color:var(--primary);">
+      <span>👥</span>
+    </div>
+    <div class="metric-data">
+      <strong class="metric-value">{{ analytics.v_count }}</strong>
+      <span class="metric-title">Student Vertices (|V|)</span>
+      <small class="metric-sub">Indexed in Hash Table</small>
+    </div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-icon-wrap" style="background:var(--gold-soft); color:var(--gold-dark);">
+      <span>🔗</span>
+    </div>
+    <div class="metric-data">
+      <strong class="metric-value">{{ analytics.e_count }}</strong>
+      <span class="metric-title">Accepted Edges (|E|)</span>
+      <small class="metric-sub">Adjacency List sets</small>
+    </div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-icon-wrap" style="background:var(--crimson-soft); color:var(--primary);">
+      <span>⚡</span>
+    </div>
+    <div class="metric-data">
+      <strong class="metric-value">{{ analytics.avg_path_length }} hops</strong>
+      <span class="metric-title">Average Path Length</span>
+      <small class="metric-sub">BFS All-Pairs Queue</small>
+    </div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-icon-wrap" style="background:var(--gold-soft); color:var(--gold-dark);">
+      <span>🌐</span>
+    </div>
+    <div class="metric-data">
+      <strong class="metric-value">{{ analytics.density }}%</strong>
+      <span class="metric-title">Network Density</span>
+      <small class="metric-sub">2|E| / (|V|(|V|-1))</small>
+    </div>
+  </div>
+</div>
+
+<div class="page-grid" style="margin-top:24px;">
+  <!-- Left Column: Centrality Leaders & Degree Distribution -->
+  <section>
+    <!-- Degree Centrality Leaders -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Top Connected Student Hubs</h2>
+        <span class="badge badge-primary">Degree Centrality</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.86rem; margin-bottom:16px;">
+        Students with the highest number of incident edges in the undirected graph adjacency list.
+      </p>
+
+      <div class="infographic-bars-list">
+        {% for leader in analytics.degree_leaders %}
+          {% set pct = ((leader.degree / (analytics.v_count - 1)) * 100)|int if analytics.v_count > 1 else 100 %}
+          <div class="centrality-row">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <a href="{{ url_for('profile', username=leader.username) }}" style="font-weight:700; color:var(--ink);">
+                {{ leader.name }} <small style="color:var(--muted); font-weight:400;">(@{{ leader.username }})</small>
+              </a>
+              <span style="font-weight:700; color:var(--primary);">{{ leader.degree }} Connections</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" style="width:{{ pct }}%;"></div>
+            </div>
+            <small style="color:var(--muted); font-size:0.75rem; margin-top:2px; display:block;">{{ leader.programme }}</small>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- BFS Path Distance Distribution -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">BFS Distance Distribution</h2>
+        <span class="badge badge-gold">O(V + E) BFS</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.86rem; margin-bottom:16px;">
+        Hops between all {{ analytics.connected_pairs }} mutually connected student pairs across campus.
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; text-align:center;">
+        {% for deg_label, count in analytics.path_distribution.items() %}
+          <div style="background:var(--wash); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 8px;">
+            <strong style="font-size:1.4rem; color:var(--primary-dark); display:block;">{{ count }}</strong>
+            <span style="font-size:0.78rem; font-weight:600; color:var(--muted);">{{ deg_label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Technical Skills Inverted Index -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Campus Technical Competencies</h2>
+        <span class="badge badge-primary">Inverted Index</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.86rem; margin-bottom:14px;">
+        Student skill tags indexed in memory for partner recommendation.
+      </p>
+
+      <div class="infographic-bars-list">
+        {% for skill, count in analytics.top_skills %}
+          {% set pct = ((count / analytics.v_count) * 100)|int %}
+          <div style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:3px;">
+              <span><strong>{{ skill }}</strong></span>
+              <span style="color:var(--muted);">{{ count }} student{{ '' if count == 1 else 's' }} ({{ pct }}%)</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" style="width:{{ pct }}%; background:linear-gradient(90deg, var(--gold), var(--primary));"></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Right Column: Community Clusters (DSU) & Complexities -->
+  <aside>
+    <!-- DSU Community Clusters Infographic -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Community Clusters</h2>
+        <span class="badge badge-gold">Disjoint Set Union</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.84rem; margin-bottom:12px;">
+        Student circles computed using Disjoint Set Union (DSU / Union-Find) with path compression.
+      </p>
+
+      {% for comm in analytics.communities %}
+        <div style="background:var(--wash); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:var(--primary); font-size:0.9rem;">Cluster Circle #{{ comm.id }}</strong>
+            <span class="badge badge-primary">{{ comm.size }} Students ({{ comm.percentage }}%)</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px;">
+            {% for u in comm.members %}
+              <span class="skill-chip" style="font-size:0.75rem;">@{{ u }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- DSA Algorithmic Complexity Card -->
+    <div class="card">
+      <h3 style="font-size:0.98rem; margin:0 0 8px; color:var(--primary);">Data Structures &amp; Complexity</h3>
+      <ul style="padding-left:18px; margin:0; font-size:0.82rem; color:var(--muted); line-height:1.7;">
+        <li><strong>Graph Storage:</strong> Adjacency list hash sets $O(V + E)$</li>
+        <li><strong>Shortest Path:</strong> Breadth-First Search (BFS) FIFO Queue $O(V + E)$</li>
+        <li><strong>Home Feed Merge:</strong> K-Way Min/Max Heap $O(P \log K)$</li>
+        <li><strong>Instant Search:</strong> Trie Tree with Stack DFS $O(L)$</li>
+        <li><strong>Communities:</strong> Disjoint Set Union (DSU) $O(E \cdot \alpha(V))$</li>
+        <li><strong>Action History:</strong> Dual LIFO Undo/Redo Stacks $O(1)$</li>
+        <li><strong>Mutual Friends:</strong> Set Intersection $O(\min(d_u, d_v))$</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

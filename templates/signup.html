@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    (function() {
+      var saved = localStorage.getItem("cu_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+</head>
+<body class="auth-body">
+
+<div class="auth-split-container">
+  <!-- Left Column: Academic Campus Block (Clean Showcase) -->
+  <div class="auth-showcase">
+    <div class="showcase-image-wrapper">
+      <img src="{{ url_for('static', filename='images/chanakya_academic_block.jpg') }}" alt="Chanakya Academic Campus" class="showcase-img">
+      <div class="showcase-overlay"></div>
+    </div>
+
+    <div class="showcase-content">
+      <span class="showcase-campus-tag">School of Engineering</span>
+      <span class="showcase-tagline">Connect with Classmates, Form Project Circles &amp; Build Together</span>
+    </div>
+  </div>
+
+  <!-- Right Column: Registration Form -->
+  <div class="auth-form-side">
+    <!-- Top-Right Actions: Dark Mode Toggle -->
+    <div class="auth-corner-actions">
+      <button type="button" class="theme-toggle-btn-standalone" id="authThemeToggle" title="Toggle Theme" aria-label="Toggle Theme">
+        <span id="authThemeIcon">🌙</span>
+      </button>
+    </div>
+
+    <div class="auth-box" style="max-width:500px;">
+      <div class="auth-header">
+        <div class="auth-brand-row">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="6" r="3.5" fill="#C59B27" />
+              <circle cx="6" cy="24" r="3" fill="#8B263E" />
+              <circle cx="26" cy="24" r="3" fill="#8B263E" />
+              <circle cx="16" cy="18" r="4.5" fill="#8B263E" />
+              <line x1="16" y1="6" x2="16" y2="18" stroke="#C59B27" stroke-width="2" stroke-linecap="round" />
+              <line x1="6" y1="24" x2="16" y2="18" stroke="#8B263E" stroke-width="2" stroke-linecap="round" />
+              <line x1="26" y1="24" x2="16" y2="18" stroke="#8B263E" stroke-width="2" stroke-linecap="round" />
+              <line x1="6" y1="24" x2="26" y2="24" stroke="rgba(139,38,62,0.3)" stroke-width="1.5" stroke-dasharray="2 2" />
+              <circle cx="16" cy="18" r="2" fill="#FAF7F2" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Chanakya</span>
+            <span class="brand-subtitle">Connect</span>
+          </span>
+        </div>
+        <span class="university-subheading">Chanakya University · Student Onboarding</span>
+        <h2 class="auth-main-title">Create Student Profile</h2>
+        <p class="auth-tagline">Set up your profile to connect with classmates and collaborate on projects.</p>
+      </div>
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="notice notice-{{ category if category in ['error', 'success', 'info'] else 'info' }}" style="margin-bottom:18px;">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('signup') }}" class="portal-form">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div class="form-group">
+            <label for="regUsername" class="form-label">Username *</label>
+            <div class="input-with-icon">
+              <span class="input-icon">@</span>
+              <input
+                type="text"
+                id="regUsername"
+                name="username"
+                required
+                maxlength="24"
+                placeholder="Choose username"
+                value="{{ form.get('username', '') }}"
+                class="form-control"
+              >
+            </div>
+            <small class="form-hint">3-24 letters, numbers, or underscores</small>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword" class="form-label">Password *</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                id="regPassword"
+                name="password"
+                required
+                minlength="6"
+                placeholder="Min. 6 characters"
+                class="form-control"
+              >
+            </div>
+            <small class="form-hint">Secure password</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regName" class="form-label">Full Student Name *</label>
+          <input
+            type="text"
+            id="regName"
+            name="name"
+            required
+            maxlength="60"
+            placeholder="Your full name"
+            value="{{ form.get('name', '') }}"
+            class="form-control"
+          >
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:14px;">
+          <div class="form-group">
+            <label for="regProgramme" class="form-label">Programme / Branch *</label>
+            <input
+              type="text"
+              id="regProgramme"
+              name="programme"
+              required
+              maxlength="60"
+              placeholder="e.g. Computer Science"
+              value="{{ form.get('programme', '') }}"
+              class="form-control"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="regYear" class="form-label">Year of Study</label>
+            <select id="regYear" name="year" class="form-control" style="background:var(--wash);">
+              <option value="1">1st Year</option>
+              <option value="2" selected>2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regSkills" class="form-label">Technical Skills (Comma-separated)</label>
+          <input
+            type="text"
+            id="regSkills"
+            name="skills"
+            maxlength="200"
+            placeholder="e.g. Python, Circuits, C++"
+            value="{{ form.get('skills', '') }}"
+            class="form-control"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="regBio" class="form-label">Short Academic Bio</label>
+          <textarea
+            id="regBio"
+            name="bio"
+            rows="2"
+            maxlength="240"
+            placeholder="Briefly describe your interests or projects (optional)"
+            class="form-control"
+          >{{ form.get('bio', '') }}</textarea>
+        </div>
+
+        <button type="submit" class="btn-university-primary" style="margin-top:6px;">
+          <span>Register Student Account</span>
+          <span class="btn-arrow">➔</span>
+        </button>
+
+        <div class="auth-footer-nav">
+          <span>Already registered on campus?</span>
+          <a href="{{ url_for('login') }}" class="auth-link-bold">Sign In here</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const toggleBtn = document.getElementById("authThemeToggle");
+  const icon = document.getElementById("authThemeIcon");
+
+  function updateIcon(theme) {
+    if (icon) icon.textContent = (theme === "dark") ? "☀️" : "🌙";
+  }
+
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  updateIcon(current);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function() {
+      const isDark = (document.documentElement.getAttribute("data-theme") === "dark");
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("cu_theme", next);
+      updateIcon(next);
+    });
+  }
+});
+</script>
+
+</body>
+</html>

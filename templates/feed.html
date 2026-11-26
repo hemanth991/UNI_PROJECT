@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% from "parts.html" import post_card, person %}
+
+{% block content %}
+<section class="feed-hero">
+  <img src="{{ url_for('static', filename='images/chanakya_admin_flag.jpg') }}" class="feed-hero-bg" alt="Chanakya University Campus">
+  <div style="position:relative; z-index:2;">
+    <p style="text-transform:uppercase; letter-spacing:0.08em; font-size:0.8rem; font-weight:700; color:var(--gold-light); margin-bottom:4px;">
+      Chanakya University · School of Engineering
+    </p>
+    <h1>Campus Feed</h1>
+    <p>Share project updates, circuit schematics, algorithms, and collaborate with engineering peers.</p>
+  </div>
+</section>
+
+<div class="page-grid">
+  <!-- Left Column: Composer & Post Feed -->
+  <section aria-label="Campus Updates">
+    <!-- Post Composer Card -->
+    <div class="card composer-card" id="compose">
+      <form method="post" action="{{ url_for('create_post') }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <textarea
+          name="body"
+          rows="3"
+          maxlength="1500"
+          placeholder="What technical project, hardware build, or algorithm are you working on today, {{ my_profile.name if my_profile else me }}?"
+          aria-label="Post body text"
+        ></textarea>
+
+        <!-- Image Preview Box -->
+        <div class="image-preview-box" id="imagePreviewBox">
+          <img id="imagePreviewImg" src="" alt="Selected image preview">
+          <button type="button" class="text-button" id="removeImageBtn" style="color:var(--danger); font-size:0.75rem; margin-top:4px;">✕ Remove image</button>
+        </div>
+
+        <div class="composer-footer">
+          <!-- Image Attachment -->
+          <label class="file-upload-label" for="postImageInput">
+            <span>📷 Attach Schematic / Photo</span>
+            <input type="file" id="postImageInput" name="image" class="file-upload-input" accept="image/*">
+          </label>
+
+          <button class="button" type="submit">Publish Update ↗</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Feed Navigation Tabs -->
+    <div class="tabs" role="tablist">
+      <a href="{{ url_for('home', tab='feed') }}" class="tab {{ 'active' if feed_tab == 'feed' else '' }}">
+        Connections Feed (Heap Merge)
+      </a>
+      <a href="{{ url_for('home', tab='trending') }}" class="tab {{ 'active' if feed_tab == 'trending' else '' }}">
+        🔥 Trending (Max-Heap)
+      </a>
+      <a href="{{ url_for('home', tab='all') }}" class="tab {{ 'active' if feed_tab == 'all' else '' }}">
+        All Campus
+      </a>
+      <a href="{{ url_for('home', tab='bookmarks') }}" class="tab {{ 'active' if feed_tab == 'bookmarks' else '' }}">
+        🔖 Saved Projects
+      </a>
+    </div>
+
+    {% if current_tag %}
+      <div class="notice notice-info" style="margin-bottom:14px;">
+        <span>Filtering updates by <strong>#{{ current_tag }}</strong></span>
+        <a href="{{ url_for('home', tab=feed_tab) }}" style="font-weight:700; color:var(--primary);">Clear filter ✕</a>
+      </div>
+    {% endif %}
+
+    <!-- Post Stream -->
+    {% for post in posts %}
+      {{ post_card(post, users, me, csrf, "feed", open_discussion) }}
+    {% else %}
+      <div class="card" style="text-align:center; padding:48px 24px;">
+        <span style="font-size:2.4rem; display:block; margin-bottom:12px;">🎓</span>
+        <h3 style="margin-bottom:6px;">No posts in this view yet</h3>
+        <p style="color:var(--muted); max-width:420px; margin:0 auto 16px;">
+          {% if feed_tab == 'feed' %}
+            Connect with classmates to see their merged chronological updates, or view 'All Campus'.
+          {% elif feed_tab == 'bookmarks' %}
+            You haven't saved any projects yet. Click 'Save' on any post to bookmark it!
+          {% else %}
+            Be the first student to publish an update or idea on campus!
+          {% endif %}
+        </p>
+        <a class="button quiet" href="{{ url_for('connections') }}">Explore Student Network</a>
+      </div>
+    {% endfor %}
+  </section>
+
+  <!-- Right Sidebar: Profile Snippet, Infographics, Jaccard Suggestions -->
+  <aside aria-label="Student Network Sidebar">
+    <!-- Current User Card -->
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <span class="avatar avatar-lg">{{ (my_profile.name[0] if my_profile and my_profile.name else me[0])|upper }}</span>
+        <div>
+          <h2 style="font-size:1.05rem; margin:0 0 2px;">{{ my_profile.name if my_profile else me }}</h2>
+          <small style="color:var(--muted);">@{{ me }}</small>
+        </div>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">
+        {{ my_profile.programme if my_profile else "Chanakya University" }} · Year {{ my_profile.year if my_profile else "2" }}
+      </p>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:10px;">
+        <a href="{{ url_for('connections') }}" style="font-weight:700; font-size:0.88rem; color:var(--primary);">
+          {{ connection_count }} Connection{{ '' if connection_count == 1 else 's' }}
+        </a>
+        <a class="button quiet sm" href="{{ url_for('profile', username=me) }}">My Profile</a>
+      </div>
+    </div>
+
+    <!-- Campus Infographics Callout Card -->
+    <div class="card" style="background: linear-gradient(135deg, #781c30, #5c1122); color:#fff; border-color:#8b263e;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+        <h3 style="color:var(--gold-light); font-size:1rem; margin:0;">Network Infographics</h3>
+        <span class="badge badge-gold" style="font-size:0.65rem;">LIVE DSA</span>
+      </div>
+      <p style="font-size:0.85rem; opacity:0.92; margin-bottom:12px; line-height:1.5;">
+        Explore live degree centrality, average BFS path distance, and DSU student community clusters.
+      </p>
+      <a class="button sm gold" href="{{ url_for('analytics') }}">View Infographics Dashboard ➔</a>
+    </div>
+
+    <!-- People You May Know (Jaccard Similarity) -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">People You May Know</h3>
+        <span class="badge badge-gold">Jaccard</span>
+      </div>
+      <ul class="network-list">
+        {% for candidate, score, mutual_count in suggestions %}
+          <li class="network-item">
+            {{ person(candidate, users) }}
+            <div style="text-align:right;">
+              <span class="badge badge-success">{{ (score * 100)|int }}% overlap</span>
+              <small style="display:block; color:var(--muted); font-size:0.72rem; margin-top:2px;">{{ mutual_count }} mutual{{ '' if mutual_count == 1 else 's' }}</small>
+            </div>
+          </li>
+        {% else %}
+          <li style="color:var(--muted); font-size:0.88rem; padding:8px 0;">Suggestions appear as you expand your connections network.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Campus Skills & Topics (Inverted Index) -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Campus Technical Skills</h3>
+        <a href="{{ url_for('study_partners') }}" style="font-size:0.8rem;">Find Partners ➔</a>
+      </div>
+      <div class="skills-list">
+        {% for skill, count in trending_topics %}
+          <a class="skill-chip" href="{{ url_for('study_partners', skill=skill) }}">
+            {{ skill }} · {{ count }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

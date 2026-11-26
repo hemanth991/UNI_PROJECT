@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    (function() {
+      var saved = localStorage.getItem("cu_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+</head>
+<body class="auth-body">
+
+<div class="auth-split-container">
+  <!-- Left Column: Chanakya Campus Architecture (Uncluttered & Clear) -->
+  <div class="auth-showcase">
+    <div class="showcase-image-wrapper">
+      <img src="{{ url_for('static', filename='images/chanakya_admin_flag.jpg') }}" alt="Chanakya University Campus" class="showcase-img">
+      <div class="showcase-overlay"></div>
+    </div>
+
+    <div class="showcase-content">
+      <span class="showcase-campus-tag">Chanakya University · Bengaluru</span>
+      <span class="showcase-tagline">Excellence in Knowledge, Character &amp; Engineering Innovation</span>
+    </div>
+  </div>
+
+  <!-- Right Column: Student Portal Login Form -->
+  <div class="auth-form-side">
+    <!-- Top-Right Actions: Dark Mode Toggle -->
+    <div class="auth-corner-actions">
+      <button type="button" class="theme-toggle-btn-standalone" id="authThemeToggle" title="Toggle Theme" aria-label="Toggle Theme">
+        <span id="authThemeIcon">🌙</span>
+      </button>
+    </div>
+
+    <div class="auth-box">
+      <!-- Modern Brand Mark -->
+      <div class="auth-header">
+        <div class="auth-brand-row">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="6" r="3.5" fill="#C59B27" />
+              <circle cx="6" cy="24" r="3" fill="#8B263E" />
+              <circle cx="26" cy="24" r="3" fill="#8B263E" />
+              <circle cx="16" cy="18" r="4.5" fill="#8B263E" />
+              <line x1="16" y1="6" x2="16" y2="18" stroke="#C59B27" stroke-width="2" stroke-linecap="round" />
+              <line x1="6" y1="24" x2="16" y2="18" stroke="#8B263E" stroke-width="2" stroke-linecap="round" />
+              <line x1="26" y1="24" x2="16" y2="18" stroke="#8B263E" stroke-width="2" stroke-linecap="round" />
+              <line x1="6" y1="24" x2="26" y2="24" stroke="rgba(139,38,62,0.3)" stroke-width="1.5" stroke-dasharray="2 2" />
+              <circle cx="16" cy="18" r="2" fill="#FAF7F2" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Chanakya Connect</span>
+          </span>
+        </div>
+        <span class="university-subheading">School of Engineering &amp; Technology</span>
+        <h2 class="auth-main-title">Student Portal Sign In</h2>
+        <p class="auth-tagline">Enter your credentials to access your peer network and discussions.</p>
+      </div>
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="notice notice-{{ category if category in ['error', 'success', 'info'] else 'info' }}" style="margin-bottom:18px;">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('login') }}" class="portal-form">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+
+        <div class="form-group">
+          <label for="usernameInput" class="form-label">Student Username</label>
+          <div class="input-with-icon">
+            <span class="input-icon">@</span>
+            <input
+              type="text"
+              id="usernameInput"
+              name="username"
+              required
+              autofocus
+              autocomplete="username"
+              placeholder="Username"
+              value="{{ form.get('username', '') }}"
+              class="form-control"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="passwordInput" class="form-label">Password</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="passwordInput"
+              name="password"
+              required
+              autocomplete="current-password"
+              placeholder="Password"
+              class="form-control"
+            >
+          </div>
+        </div>
+
+        <button type="submit" class="btn-university-primary">
+          <span>Sign In to Student Portal</span>
+          <span class="btn-arrow">➔</span>
+        </button>
+
+        <div class="auth-footer-nav">
+          <span>First time on campus?</span>
+          <a href="{{ url_for('signup') }}" class="auth-link-bold">Create student account</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const toggleBtn = document.getElementById("authThemeToggle");
+  const icon = document.getElementById("authThemeIcon");
+
+  function updateIcon(theme) {
+    if (icon) icon.textContent = (theme === "dark") ? "☀️" : "🌙";
+  }
+
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  updateIcon(current);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function() {
+      const isDark = (document.documentElement.getAttribute("data-theme") === "dark");
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("cu_theme", next);
+      updateIcon(next);
+    });
+  }
+});
+</script>
+
+</body>
+</html>
