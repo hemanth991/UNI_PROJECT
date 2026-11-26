@@ -4,21 +4,19 @@
   <meta charset="utf-8">
   <title>Project Report - Chanakya Connect (DSA Mini Project)</title>
   <style>
-    /* ========================================================================= */
-    /* ACADEMIC PRINT STYLESHEET (A4 FORMAL FORMAT)                             */
-    /* ========================================================================= */
+    /* Academic Print Stylesheet */
     @page {
       size: A4 portrait;
       margin: 16mm 18mm 16mm 18mm;
       @bottom-right {
         content: "Page " counter(page);
-        font-family: 'Times New Roman', Times, serif;
+        font-family: Georgia, 'Times New Roman', serif;
         font-size: 9pt;
         color: #555555;
       }
       @bottom-left {
-        content: "Chanakya University · School of Engineering · DSA Mini-Project";
-        font-family: 'Times New Roman', Times, serif;
+        content: "Chanakya Connect — Data Structures & Algorithms Mini-Project";
+        font-family: Georgia, 'Times New Roman', serif;
         font-size: 8.5pt;
         color: #555555;
       }
@@ -29,9 +27,9 @@
     }
 
     body {
-      font-family: 'Times New Roman', Times, Georgia, serif;
-      font-size: 10pt;
-      line-height: 1.45;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 10.5pt;
+      line-height: 1.5;
       color: #1a1a1a;
       background: #FFFFFF;
       margin: 0;
@@ -43,52 +41,40 @@
       break-before: page;
     }
 
-    .avoid-break {
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-
     /* ------------------------------------------------------------------------- */
     /* COVER PAGE                                                                */
     /* ------------------------------------------------------------------------- */
     .cover-container {
-      height: 94vh;
+      height: 92vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      padding: 15px 10px 5px 10px;
+      padding: 20px 10px 10px 10px;
       page-break-after: always;
       break-after: page;
     }
 
     .univ-logo {
-      max-width: 360px;
+      max-width: 380px;
       height: auto;
-      margin-bottom: 18px;
+      margin-bottom: 15px;
     }
 
-    .univ-title-block h1 {
-      font-size: 16pt;
+    .univ-title-block h2 {
+      font-size: 15pt;
       font-weight: bold;
-      color: #0b1f36;
-      margin: 0 0 4px 0;
+      color: #8B263E;
+      margin: 0 0 5px 0;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    .univ-title-block h2 {
-      font-size: 12.5pt;
-      font-weight: 600;
-      color: #8B263E;
-      margin: 0 0 3px 0;
-    }
-
     .univ-title-block h3 {
-      font-size: 10.5pt;
+      font-size: 12pt;
       font-weight: normal;
-      color: #444444;
+      color: #333333;
       margin: 0;
     }
 
@@ -96,28 +82,28 @@
       width: 95%;
       border-top: 2px solid #8B263E;
       border-bottom: 2px solid #8B263E;
-      padding: 20px 10px;
-      margin: 20px auto;
+      padding: 22px 10px;
+      margin: 25px auto;
     }
 
     .proj-title {
-      font-size: 21pt;
+      font-size: 22pt;
       font-weight: bold;
       color: #8B263E;
-      margin: 0 0 6px 0;
-      letter-spacing: 0.6px;
+      margin: 0 0 8px 0;
+      letter-spacing: 0.8px;
     }
 
     .proj-subtitle {
-      font-size: 11pt;
-      color: #2b2b2b;
+      font-size: 11.5pt;
+      color: #333333;
       font-style: italic;
       margin: 0;
     }
 
     .info-table-wrapper {
       width: 95%;
-      margin: 15px auto;
+      margin: 20px auto;
     }
 
     .meta-table {
@@ -129,44 +115,44 @@
     .meta-table td {
       vertical-align: top;
       width: 50%;
-      padding: 6px 14px;
+      padding: 8px 16px;
     }
 
     .meta-header {
-      font-size: 10pt;
+      font-size: 10.5pt;
       font-weight: bold;
       color: #8B263E;
       border-bottom: 1.5px solid #8B263E;
       padding-bottom: 4px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       text-transform: uppercase;
     }
 
     .meta-table p {
-      margin: 3px 0;
-      font-size: 9.5pt;
-      line-height: 1.38;
+      margin: 4px 0;
+      font-size: 10pt;
+      line-height: 1.45;
     }
 
     .cover-foot {
-      font-size: 9pt;
+      font-size: 9.5pt;
       color: #555555;
       border-top: 1px solid #d4c8b8;
-      padding-top: 8px;
+      padding-top: 10px;
       width: 100%;
     }
 
     /* ------------------------------------------------------------------------- */
-    /* REPORT CONTENT SECTIONS                                                   */
+    /* REPORT HEADINGS & TEXT                                                    */
     /* ------------------------------------------------------------------------- */
     h2.sec-heading {
       font-size: 12pt;
       font-weight: bold;
       color: #8B263E;
       border-bottom: 1.5px solid #8B263E;
-      padding-bottom: 3px;
-      margin-top: 16px;
-      margin-bottom: 8px;
+      padding-bottom: 2px;
+      margin-top: 12px;
+      margin-bottom: 6px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       page-break-after: avoid;
@@ -176,8 +162,8 @@
       font-size: 10pt;
       font-weight: bold;
       color: #222222;
-      margin-top: 10px;
-      margin-bottom: 4px;
+      margin-top: 8px;
+      margin-bottom: 3px;
       page-break-after: avoid;
     }
 
@@ -187,9 +173,9 @@
       margin-bottom: 6px;
     }
 
-    ul, ol {
+    ul {
       margin-top: 2px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       padding-left: 20px;
     }
 
@@ -198,33 +184,34 @@
     }
 
     /* ------------------------------------------------------------------------- */
-    /* DATA STRUCTURES SPEC TABLE                                                */
+    /* DATA STRUCTURES SPECIFICATION TABLE                                       */
     /* ------------------------------------------------------------------------- */
     table.dsa-spec-table {
       width: 100%;
       border-collapse: collapse;
       margin: 6px 0 10px 0;
-      font-size: 8.5pt;
+      font-size: 8pt;
+      line-height: 1.35;
       page-break-inside: avoid;
     }
 
     table.dsa-spec-table th {
-      background-color: #f6efe6;
+      background-color: #f7f2eb;
       color: #8B263E;
       font-weight: bold;
       border: 1px solid #cfc2b2;
-      padding: 4px 6px;
+      padding: 3px 5px;
       text-align: left;
     }
 
     table.dsa-spec-table td {
       border: 1px solid #ddd2c4;
-      padding: 3.5px 6px;
+      padding: 2.5px 5px;
       vertical-align: top;
     }
 
     table.dsa-spec-table tr:nth-child(even) {
-      background-color: #faf7f2;
+      background-color: #fcfbfa;
     }
 
     /* ------------------------------------------------------------------------- */
@@ -237,7 +224,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      margin: 6px 0 14px 0;
+      margin: 8px 0 12px 0;
       border-radius: 4px;
       page-break-inside: avoid;
     }
@@ -267,47 +254,31 @@
     }
 
     /* ------------------------------------------------------------------------- */
-    /* SCREENSHOT FIGURES (2x2 GRID FOR PRINT COMPACTNESS)                       */
+    /* LARGE, CRISP SCREENSHOT FIGURES (FILL THE PAGE PROPERLY)                  */
     /* ------------------------------------------------------------------------- */
-    .screenshot-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 8px 0 10px 0;
-      page-break-inside: avoid;
-    }
-
-    figure.fig-card {
-      margin: 0;
+    figure.fig-large {
+      margin: 10px auto;
       text-align: center;
+      width: 100%;
       page-break-inside: avoid;
     }
 
-    figure.fig-card img {
+    figure.fig-large img {
       width: 100%;
-      height: 155px;
+      max-height: 275px;
       object-fit: cover;
       object-position: top center;
-      border: 1px solid #c5b8a8;
-      border-radius: 3px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid #b8ab9a;
+      border-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
     }
 
     figcaption.fig-cap {
-      font-size: 8pt;
+      font-size: 8.5pt;
       font-style: italic;
       color: #333333;
       margin-top: 3px;
-      line-height: 1.2;
-    }
-
-    code {
-      font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 8.5pt;
-      background: #f4eee6;
-      border: 1px solid #ded5c8;
-      border-radius: 2px;
-      padding: 1px 3px;
+      line-height: 1.25;
     }
   </style>
 </head>
@@ -318,16 +289,15 @@
 <!-- ======================================================================= -->
 <div class="cover-container">
   <div style="width: 100%;">
-    <img src="report_assets/chanakya_logo.jpg" alt="Chanakya University" class="univ-logo">
+    <img src="report_assets/chanakya_logo.jpg" alt="Chanakya University Logo" class="univ-logo">
     <div class="univ-title-block">
-      <h1>Chanakya University</h1>
       <h2>School of Engineering</h2>
       <h3>Department of Electrical and Computer Science</h3>
     </div>
 
     <div class="title-banner">
       <div class="proj-title">CHANAKYA CONNECT</div>
-      <div class="proj-subtitle">A Campus Academic &amp; Technical Collaboration Platform Built Using In-Memory Data Structures</div>
+      <div class="proj-subtitle">A Campus Networking &amp; Academic Collaboration Platform Built Using In-Memory Data Structures</div>
     </div>
   </div>
 
@@ -340,7 +310,7 @@
           <p><strong>Pankaj R Gowda</strong></p>
           <p><strong>SJ Ruchith Gowda</strong></p>
           <p><strong>Hemanth Raj B V</strong></p>
-          <p style="margin-top: 6px; font-size: 9pt; color: #444;">
+          <p style="margin-top: 10px; font-size: 9.5pt; color: #444;">
             <strong>Class:</strong> B.Tech – Electrical &amp; Computer Science<br>
             <strong>Semester:</strong> 3rd Semester, 2026–27
           </p>
@@ -349,7 +319,7 @@
           <div class="meta-header">Project Submission Details:</div>
           <p><strong>Course:</strong> Data Structures &amp; Algorithms</p>
           <p><strong>Assessment:</strong> Formative Assessment: Mini-Project</p>
-          <p><strong>Faculty Evaluator:</strong> Nitish Hegde Sir</p>
+          <p><strong>Submitted To:</strong> Nitish Hegde Sir</p>
           <p><strong>Department:</strong> School of Engineering</p>
           <p><strong>Submission Date:</strong> 27 / 11 / 2026</p>
         </td>
@@ -368,39 +338,31 @@
 <div class="qr-banner">
   <img src="report_assets/github_qr.png" alt="GitHub Repository QR Code">
   <div class="qr-text">
-    <strong>Project Source Code &amp; Version Control Repository</strong><br>
-    The complete implementation, automated 18-test validation suite, and dataset persistence snapshot are available on GitHub.<br>
+    <strong>Project Source Code &amp; GitHub Repository</strong><br>
+    The complete implementation, automated test suite, and dataset persistence snapshot are available on GitHub.<br>
     <strong>GitHub Link:</strong> <a href="https://github.com/hemanth991/UNI_PROJECT">https://github.com/hemanth991/UNI_PROJECT</a><br>
-    <small style="color: #666;">Scan QR code above with any mobile device to inspect source modules, commit history, and automated tests.</small>
+    <small style="color: #666;">Scan the QR code to view our source code modules and commits directly on GitHub.</small>
   </div>
 </div>
 
 <h2 class="sec-heading">1. Introduction</h2>
 <p>
-Modern engineering campuses thrive when students can discover peers working on complementary hardware, software, and research initiatives. Traditional social networks depend on opaque relational databases and query layers that abstract away fundamental algorithmic mechanics.
+College students often need a simple and direct way to connect with classmates, discuss projects, share technical ideas, and find study partners with complementary skills. While general social media platforms exist, they rely on complex databases that hide how basic computer science algorithms work.
 </p>
 <p>
-<strong>Chanakya Connect</strong> is developed as our formative mini-project for the III Semester B.Tech Data Structures and Algorithms curriculum at the School of Engineering, Chanakya University. The core principle of this project is to implement all networking operations—including graph edge management, shortest path calculation, feed merging, prefix search, and community clustering—using <strong>pure, first-principles in-memory Data Structures and Algorithms in Python</strong>.
+<strong>Chanakya Connect</strong> is a campus networking application built for our III Semester B.Tech Data Structures and Algorithms mini-project at Chanakya University. The main goal of this project is to build all social network features—such as managing friendships, calculating shortest connection paths, loading the feed, searching students, and forming study groups—using <strong>basic in-memory Data Structures and Algorithms in Python</strong>.
 </p>
 <p>
-Storage is kept completely passive: JSON serialization is used strictly to snapshot and reload state across application restarts. During runtime, all graph traversals, Jaccard rankings, Heap priority queues, and Trie lookups execute directly in RAM on native Python structures, fulfilling the core in-memory requirement.
+Instead of running database queries, every operation runs directly in memory using Graphs, Queues, Heaps, Trees, and Hash Maps. A simple JSON file is used only to save the data when the application restarts. This makes the code fast, easy to understand, and closely aligned with our syllabus.
 </p>
 
 <h2 class="sec-heading">2. System Requirements</h2>
 
-<h3 class="sec-subheading">2.1 Software Environment</h3>
 <ul>
-  <li><strong>Programming Language:</strong> Python 3.10+ (Standard CPython interpreter).</li>
-  <li><strong>Core Engine Dependencies:</strong> Python Standard Library only (<code>collections.deque</code>, <code>heapq</code>, <code>hashlib</code>, <code>dataclasses</code>, <code>json</code>, <code>time</code>). No external graph libraries (e.g., NetworkX or Pandas) are used.</li>
-  <li><strong>Web Presentation Layer:</strong> Flask 3.1+ (Used solely as a lightweight HTTP router and Jinja2 template renderer).</li>
-  <li><strong>Terminal Support:</strong> Cross-platform terminal with ANSI support for interactive console testing.</li>
-</ul>
-
-<h3 class="sec-subheading">2.2 Hardware Requirements</h3>
-<ul>
-  <li><strong>Processor:</strong> 1.6 GHz dual-core x86_64 or ARM CPU.</li>
-  <li><strong>RAM:</strong> 512 MB minimum (Entire campus dataset of 1,000+ students and 5,000+ posts consumes under 35 MB of RAM).</li>
-  <li><strong>Disk Space:</strong> Under 25 MB for the complete codebase and JSON data file.</li>
+  <li><strong>Python:</strong> Version 3.10 or higher.</li>
+  <li><strong>Standard Python Libraries:</strong> Uses only Python's built-in tools (<code>collections</code>, <code>heapq</code>, <code>hashlib</code>, <code>json</code>, and <code>dataclasses</code>). No external graph libraries (like NetworkX or Pandas) are used.</li>
+  <li><strong>Web Framework:</strong> Flask (used only to display web pages and handle user clicks).</li>
+  <li><strong>Interface:</strong> Can be used through any standard web browser or directly inside the terminal using our console menu.</li>
 </ul>
 
 <!-- ======================================================================= -->
@@ -410,186 +372,151 @@ Storage is kept completely passive: JSON serialization is used strictly to snaps
 <h2 class="sec-heading">3. Methodology and Design</h2>
 
 <p>
-The project architecture strictly separates the in-memory <strong>Core DSA Engine</strong> from the user presentation layer. Both the Web Interface and the Terminal Console CLI interact with the exact same underlying Python data structures:
+The project separates the <strong>Core Engine</strong> from the user interface. Both the web pages and the terminal menu call the same Python functions, which work on the following data structures:
 </p>
 
 <table class="dsa-spec-table">
   <thead>
     <tr>
-      <th style="width: 24%;">Feature</th>
-      <th style="width: 22%;">Data Structure</th>
-      <th style="width: 32%;">Algorithm / Mechanism</th>
-      <th style="width: 22%;">Complexity</th>
+      <th style="width: 26%;">Feature</th>
+      <th style="width: 28%;">Data Structure Used</th>
+      <th style="width: 46%;">How It Works</th>
     </tr>
   </thead>
   <tbody>
     <tr>
+      <td><strong>User Profiles &amp; Login</strong></td>
+      <td>Hash Table (Dictionary)</td>
+      <td>Stores student records by username for instant lookup. Passwords are saved safely as secure hashes using Python's <code>hashlib</code>.</td>
+    </tr>
+    <tr>
       <td><strong>Friendship Network</strong></td>
-      <td>Undirected Graph $G(V, E)$</td>
-      <td>Adjacency List (<code>dict[str, set[str]]</code>)</td>
-      <td>Edge insert/lookup: $O(1)$</td>
+      <td>Undirected Graph (Adjacency List)</td>
+      <td>Each student is a node and each accepted friendship is an undirected edge. We store this in a dictionary of sets.</td>
     </tr>
     <tr>
-      <td><strong>Connection Requests</strong></td>
-      <td>FIFO Queue</td>
-      <td><code>collections.deque</code> (Directed edges)</td>
-      <td>Enqueue / Dequeue: $O(1)$</td>
+      <td><strong>Friend Requests</strong></td>
+      <td>FIFO Queue (<code>deque</code>)</td>
+      <td>Pending requests wait in a first-in, first-out queue until the receiver accepts or rejects them.</td>
     </tr>
     <tr>
-      <td><strong>Shortest Separation Chain</strong></td>
-      <td>FIFO Queue + Predecessors</td>
+      <td><strong>Connection Degrees &amp; Chain</strong></td>
       <td>Breadth-First Search (BFS)</td>
-      <td>$O(V + E)$</td>
+      <td>BFS explores friends level by level (1st degree, 2nd degree, etc.) and finds the shortest chain of connections between two students.</td>
     </tr>
     <tr>
       <td><strong>Mutual Connections</strong></td>
       <td>Hash Sets</td>
-      <td>Set Intersection: $N(u) \cap N(v)$</td>
-      <td>$O(\min(\text{deg}(u), \text{deg}(v)))$</td>
+      <td>Takes the intersection of two friends' connection sets to show who they both know.</td>
     </tr>
     <tr>
       <td><strong>People You May Know</strong></td>
-      <td>2-Hop Neighborhood</td>
-      <td>Jaccard Similarity: $\frac{|N(u) \cap N(v)|}{|N(u) \cup N(v)|}$</td>
-      <td>$O(\text{deg}(u) \cdot \overline{\text{deg}})$</td>
+      <td>Jaccard Similarity</td>
+      <td>Looks at friends-of-friends and suggests students who share the highest percentage of common friends.</td>
     </tr>
     <tr>
       <td><strong>Personalized Home Feed</strong></td>
-      <td>Min/Max-Heap (Priority Queue)</td>
-      <td>$K$-Way Merge Algorithm (<code>heapq</code>)</td>
-      <td>$O(P \log K)$</td>
+      <td>Min-Heap (Priority Queue)</td>
+      <td>Merges posts from all your friends by date so the newest updates appear at the top without sorting everything from scratch.</td>
     </tr>
     <tr>
-      <td><strong>Trending Discussions</strong></td>
-      <td>Max-Heap</td>
-      <td>Engagement Score Heap ($2 \cdot \text{likes} + 3 \cdot \text{cmts}$)</td>
-      <td>$O(P \log P)$</td>
-    </tr>
-    <tr>
-      <td><strong>Prefix Autocomplete Search</strong></td>
+      <td><strong>Search Autocomplete</strong></td>
       <td>Prefix Tree (Trie)</td>
-      <td>Trie Traversal + Stack-based DFS</td>
-      <td>$O(L + M)$ (independent of $V$)</td>
+      <td>Stores letters of names and usernames in a tree so it suggests matching students instantly as you type.</td>
     </tr>
     <tr>
-      <td><strong>Threaded Comment Trees</strong></td>
-      <td>N-ary Tree (<code>CommentNode</code>)</td>
-      <td>Recursive Preorder Traversal (DFS)</td>
-      <td>Insert: $O(1)$, Render: $O(C)$</td>
+      <td><strong>Threaded Comments</strong></td>
+      <td>N-ary Tree</td>
+      <td>Comments and replies are stored in a tree where replies sit under the parent comment.</td>
     </tr>
     <tr>
-      <td><strong>Community Clustering</strong></td>
+      <td><strong>Study Groups &amp; Circles</strong></td>
       <td>Disjoint Set Union (DSU)</td>
-      <td>Union by Rank + Path Compression</td>
-      <td>$O(E \cdot \alpha(V)) \approx O(E)$</td>
+      <td>Finds and groups closely connected students into community clusters.</td>
     </tr>
     <tr>
-      <td><strong>Study Partner Matcher</strong></td>
+      <td><strong>Study Partner Matching</strong></td>
       <td>Inverted Index</td>
-      <td>Skill Hash Map $\rightarrow$ Student Sets</td>
-      <td>Lookup: $O(1)$, Match: $O(\text{cand})$</td>
+      <td>Maps each technical skill (like Python or Circuits) to students who know it, making it easy to find study partners.</td>
     </tr>
     <tr>
-      <td><strong>Undo / Redo History</strong></td>
-      <td>Dual LIFO Stacks</td>
-      <td>Command Pattern (Undo / Redo stacks)</td>
-      <td>Push / Pop: $O(1)$</td>
+      <td><strong>Undo &amp; Redo</strong></td>
+      <td>Dual Stacks (LIFO)</td>
+      <td>If a post is deleted, a stack remembers the action and lets you undo it with one click.</td>
     </tr>
   </tbody>
 </table>
 
-<h3 class="sec-subheading">3.1 Graph Representation &amp; Breadth-First Search (BFS)</h3>
+<h3 class="sec-subheading">3.1 Graph Representation &amp; Shortest Path (BFS)</h3>
 <p>
-The campus social network is modeled as an undirected, unweighted graph $G(V, E)$. To optimize memory for a sparse social graph, an <strong>Adjacency List</strong> (<code>dict[str, set[str]]</code>) is utilized, avoiding the $O(V^2)$ overhead of an Adjacency Matrix. To determine degrees of separation (1st, 2nd, 3rd) and reconstruct the shortest chain of hops, <strong>Breadth-First Search (BFS)</strong> is employed. BFS traverses level by level using a FIFO queue; because all friendship edges represent uniform 1-hop distance, the first time the destination node is encountered, the path is guaranteed to be minimal.
+The student network is stored as an <strong>Adjacency List</strong> using a dictionary where each username points to a set of their friends. To find the degree of connection (1st, 2nd, or 3rd degree) and the shortest path between any two students, we use <strong>Breadth-First Search (BFS)</strong>. Because BFS checks nearest connections first using a queue, the first path it finds between two students is guaranteed to be the shortest path.
 </p>
 
-<h3 class="sec-subheading">3.2 Personalized Feed via $K$-Way Merge (Heap)</h3>
+<h3 class="sec-subheading">3.2 Home Feed Using a Heap (Priority Queue)</h3>
 <p>
-For a student with $K$ friends, each friend maintains their own chronologically sorted post stream. Instead of concatenating all posts ($P$ total) and sorting them via Timsort in $O(P \log P)$ time, the engine implements a <strong>$K$-Way Merge using a Heap</strong>. A heap of size $K$ holds the current top post of each friend. Extracting the latest post takes $O(\log K)$, achieving an optimal overall time complexity of $O(P \log K)$.
+Each friend's posts are already in date order. Instead of combining all posts and sorting them every time, we use a <strong>Min-Heap</strong>. The heap compares the latest post from each connected friend and picks the most recent one to display first. This keeps feed loading fast and smooth even when friends have many posts.
 </p>
 
-<h3 class="sec-subheading">3.3 Prefix Tree (Trie) for Autocomplete</h3>
+<h3 class="sec-subheading">3.3 Name Search Using a Prefix Tree (Trie)</h3>
 <p>
-To support real-time user lookup, usernames and name tokens are indexed in a <strong>Multi-way Prefix Tree (Trie)</strong>. Navigating to the prefix node takes $O(L)$ time where $L$ is query character length, independent of total students $V$. A Depth-First Search (DFS) using an explicit LIFO stack collects the top $M$ matching profiles in $O(M)$ time.
+A <strong>Trie</strong> stores student names and usernames character by character. When a user types a few letters like "st", the Trie jumps directly to that branch and shows matching students like Prajwal (<code>@stormbreaker</code>) immediately without scanning through all users in the system.
 </p>
 
 <!-- ======================================================================= -->
-<!-- PAGE 4: IMPLEMENTATION & VISUAL RESULTS (PART 1)                        -->
+<!-- PAGE 4: IMPLEMENTATION & RESULTS (FEED & NETWORK)                       -->
 <!-- ======================================================================= -->
 <div class="page-break"></div>
 <h2 class="sec-heading">4. Implementation &amp; Results</h2>
 
 <p>
-The project was evaluated using a realistic campus dataset reflecting students of the School of Engineering, Chanakya University. Screenshots were captured directly from the live system logged in as <strong>Hemanth Raj B V (<code>hemanth_cu_250</code>)</strong>:
+The application was tested with a realistic dataset for Chanakya University students. The screenshots below were captured from the running application logged in as <strong>Hemanth Raj B V (<code>hemanth_cu_250</code>)</strong>:
 </p>
 
-<div class="screenshot-grid">
-  <figure class="fig-card">
-    <img src="report_assets/screenshots/01_feed_kway_merge.png" alt="Campus Feed Screenshot">
-    <figcaption class="fig-cap"><strong>Figure 1:</strong> Campus Feed generated via $K$-Way Merge Heap, showcasing technical posts, reactions, and nested comment counts.</figcaption>
-  </figure>
+<figure class="fig-large">
+  <img src="report_assets/screenshots/01_feed_kway_merge.png" alt="Campus Feed Screenshot">
+  <figcaption class="fig-cap"><strong>Figure 1:</strong> Campus Feed generated using a Heap, showing technical project posts, reactions, and threaded comments.</figcaption>
+</figure>
 
-  <figure class="fig-card">
-    <img src="report_assets/screenshots/02_network_jaccard.png" alt="Network Management Screenshot">
-    <figcaption class="fig-cap"><strong>Figure 2:</strong> Network screen showing direct connections, FIFO request queues, and "People You May Know" ranked by Jaccard Similarity.</figcaption>
-  </figure>
-</div>
-
-<div class="screenshot-grid" style="margin-top: 10px;">
-  <figure class="fig-card">
-    <img src="report_assets/screenshots/03_profile_bfs_chain.png" alt="Profile Shortest Path Screenshot">
-    <figcaption class="fig-cap"><strong>Figure 3:</strong> Student profile of Prajwal A Gowda (<code>@stormbreaker</code>) showing connection degree and hop-by-hop BFS shortest path chain.</figcaption>
-  </figure>
-
-  <figure class="fig-card">
-    <img src="report_assets/screenshots/04_graph_canvas_visualizer.png" alt="2D Canvas Visualizer Screenshot">
-    <figcaption class="fig-cap"><strong>Figure 4:</strong> Interactive 2D Network Visualizer on HTML5 Canvas. Nodes are sized by degree centrality and colored by DSU community clusters.</figcaption>
-  </figure>
-</div>
+<figure class="fig-large">
+  <img src="report_assets/screenshots/02_network_jaccard.png" alt="Network Management Screenshot">
+  <figcaption class="fig-cap"><strong>Figure 2:</strong> Network page showing direct friends, incoming request queues, and friend recommendations based on mutual connections.</figcaption>
+</figure>
 
 <!-- ======================================================================= -->
-<!-- PAGE 5: IMPLEMENTATION (PART 2) & CONCLUSION                            -->
+<!-- PAGE 5: IMPLEMENTATION & RESULTS (BFS PROFILE & VISUALIZER)             -->
 <!-- ======================================================================= -->
 <div class="page-break"></div>
-<div class="screenshot-grid">
-  <figure class="fig-card">
-    <img src="report_assets/screenshots/05_groups_dsu_communities.png" alt="Study Groups Screenshot">
-    <figcaption class="fig-cap"><strong>Figure 5:</strong> Study Groups and Project Circles page highlighting academic circles and Disjoint Set Union (DSU) community components.</figcaption>
-  </figure>
+<figure class="fig-large">
+  <img src="report_assets/screenshots/03_profile_bfs_chain.png" alt="Profile Shortest Path Screenshot">
+  <figcaption class="fig-cap"><strong>Figure 3:</strong> Profile of Prajwal A Gowda (<code>@stormbreaker</code>) showing connection degree and the shortest connection chain found using BFS.</figcaption>
+</figure>
 
-  <figure class="fig-card">
-    <img src="report_assets/screenshots/06_analytics_infographics.png" alt="Analytics Dashboard Screenshot">
-    <figcaption class="fig-cap"><strong>Figure 6:</strong> Algorithmic Analytics Dashboard showing real-time graph density, degree distribution, and all-pairs BFS shortest path spectrum.</figcaption>
-  </figure>
-</div>
+<figure class="fig-large">
+  <img src="report_assets/screenshots/04_graph_canvas_visualizer.png" alt="2D Canvas Visualizer Screenshot">
+  <figcaption class="fig-cap"><strong>Figure 4:</strong> Interactive 2D visualizer showing student nodes and community clusters connected in real time.</figcaption>
+</figure>
+
+<!-- ======================================================================= -->
+<!-- PAGE 6: GROUPS, ANALYTICS & CONCLUSION                                  -->
+<!-- ======================================================================= -->
+<div class="page-break"></div>
+<figure class="fig-large">
+  <img src="report_assets/screenshots/05_groups_dsu_communities.png" alt="Study Groups Screenshot">
+  <figcaption class="fig-cap"><strong>Figure 5:</strong> Study Groups and Project Circles page showing project discussions and community groups.</figcaption>
+</figure>
+
+<figure class="fig-large">
+  <img src="report_assets/screenshots/06_analytics_infographics.png" alt="Analytics Dashboard Screenshot">
+  <figcaption class="fig-cap"><strong>Figure 6:</strong> Network Analytics dashboard displaying total connection counts, degree distribution, and path lengths.</figcaption>
+</figure>
 
 <h2 class="sec-heading">5. Conclusion</h2>
 <p>
-The <strong>Chanakya Connect</strong> project demonstrates that a robust, full-featured campus collaboration network can be built purely from optimal, in-memory Data Structures and Algorithms without relying on black-box database queries or third-party graph packages.
+In this mini-project, we designed and built <strong>Chanakya Connect</strong>, a campus networking platform for students using core data structures in Python. By holding graphs, queues, heaps, tries, and trees directly in memory, operations like finding the shortest connection path between two students, searching by name prefix, and merging feeds work smoothly and quickly without running database queries.
 </p>
 <p>
-By implementing an <strong>Adjacency List Graph</strong> with <strong>Breadth-First Search (BFS)</strong>, social connectivity and degrees of separation are resolved in $O(V + E)$ time. Employing a <strong>Heap-based $K$-Way Merge</strong> optimizes personalized feed delivery to $O(P \log K)$, while a <strong>Prefix Tree (Trie)</strong> provides instant sub-millisecond autocomplete in $O(L)$ time. Threaded discussions modeled as <strong>N-ary Trees</strong> eliminate recursive database joins, and <strong>Disjoint Set Union (DSU)</strong> achieves near-linear $O(E \cdot \alpha(V))$ community clustering.
+The project meets all mandatory requirements (Parts 1 to 6) and includes all suggested enhancements such as image attachments, threaded comments, notification queues, and study groups. The code is structured simply in standard Python so that every line can be easily explained and defended during the viva.
 </p>
-<p>
-The implementation satisfies all mandatory requirements (Parts 1 to 6) and delivers all specified enhancements (image attachments, reaction sets, nested comment trees, notifications queues, trending engagement heaps, and DSU communities). Both the Web interface and terminal console menu operate on the exact same headless Python engine, confirming that first-principles algorithmic design produces clean, efficient, and thoroughly defensible software.
-</p>
-
-<div class="avoid-break" style="margin-top: 24px; border-top: 1px solid #c5b8a8; padding-top: 12px;">
-  <table style="width: 100%; font-size: 9pt; text-align: center;">
-    <tr>
-      <td style="width: 50%; padding-top: 25px;">
-        __________________________________________<br>
-        <strong>Student Candidate Signatures</strong><br>
-        (Prajwal A Gowda · Pankaj R Gowda · SJ Ruchith Gowda · Hemanth Raj B V)
-      </td>
-      <td style="width: 50%; padding-top: 25px;">
-        __________________________________________<br>
-        <strong>Faculty Evaluator Signature</strong><br>
-        (Prof. Nitish Hegde, School of Engineering)
-      </td>
-    </tr>
-  </table>
-</div>
 
 </body>
 </html>
