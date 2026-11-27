@@ -49,7 +49,7 @@ def seed_demo(db_path: str = "data.json", overwrite: bool = True) -> Engine:
         ),
         (
             "kitty",
-            "Priya Sharma",
+            "Kavya Shree M",
             "Computer Science (AI)",
             "2",
             "Exploring neural networks, computer vision, and graph theory.",
@@ -57,7 +57,7 @@ def seed_demo(db_path: str = "data.json", overwrite: bool = True) -> Engine:
         ),
         (
             "legend",
-            "Rahul Verma",
+            "Likhith Gowda",
             "Electronics & VLSI",
             "2",
             "Circuits enthusiast, signal processing, and FPGA development.",
@@ -65,7 +65,7 @@ def seed_demo(db_path: str = "data.json", overwrite: bool = True) -> Engine:
         ),
         (
             "asha",
-            "Asha Rao",
+            "Ananya K S",
             "Computer Science (AI)",
             "2",
             "Focusing on graph algorithms and finding the most efficient routes on campus.",
@@ -73,7 +73,7 @@ def seed_demo(db_path: str = "data.json", overwrite: bool = True) -> Engine:
         ),
         (
             "dev",
-            "Dev Shah",
+            "Darshan Gowda",
             "Electronics & Computer Science",
             "2",
             "I like making small embedded gadgets beep, blink, and communicate wirelessly.",
@@ -81,7 +81,7 @@ def seed_demo(db_path: str = "data.json", overwrite: bool = True) -> Engine:
         ),
         (
             "meera",
-            "Meera Nair",
+            "Pankaj R Gowda",
             "Computer Science (AI)",
             "3",
             "Developing indexing tools and prefix tries for academic notes retrieval.",
@@ -89,7 +89,7 @@ def seed_demo(db_path: str = "data.json", overwrite: bool = True) -> Engine:
         ),
         (
             "kabir",
-            "Kabir Bose",
+            "SJ Ruchith Gowda",
             "Electronics & VLSI",
             "2",
             "Calibrating smart soil sensors and weather station telemetry nodes.",
@@ -97,7 +97,7 @@ def seed_demo(db_path: str = "data.json", overwrite: bool = True) -> Engine:
         ),
         (
             "leela",
-            "Leela Iyer",
+            "Lavanya R",
             "Computer Science (AI)",
             "1",
             "First year student learning modern web engineering and design systems.",
@@ -105,7 +105,7 @@ def seed_demo(db_path: str = "data.json", overwrite: bool = True) -> Engine:
         ),
         (
             "ravi",
-            "Ravi Menon",
+            "Rakshith Gowda",
             "Electronics & Computer Science",
             "2",
             "Designing precision digital timers and lab instruments.",

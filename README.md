@@ -85,9 +85,9 @@ All sample accounts share the demo password: `CampusDemo2026`
 |---|---|---|---|
 | `hemanth_cu_250` | Hemanth Raj B V | Electrical & Computer Science (Year 2) | Rover PCB project post, owner of Hardware Lab group, 5 connections |
 | `stormbreaker` | Prajwal A Gowda | Electrical & Electronics (Year 2) | Mesh telemetry post, group member, pending request to Meera |
-| `kitty` | Priya Sharma | Computer Science (AI) (Year 2) | Vision AI post, owner of AI & Vision Guild |
-| `asha` | Asha Rao | Computer Science (AI) (Year 2) | Owner of DSA Study Circle, pending request from Ravi |
-| `meera` | Meera Nair | Computer Science (AI) (Year 3) | Prefix search post with nested discussion thread |
+| `kitty` | Kavya Shree M | Computer Science (AI) (Year 2) | Vision AI post, owner of AI & Vision Guild |
+| `asha` | Ananya K S | Computer Science (AI) (Year 2) | Owner of DSA Study Circle, pending request from Ravi |
+| `meera` | Pankaj R Gowda | Computer Science (AI) (Year 3) | Prefix search post with nested discussion thread |
 
 ---
 

@@ -40,7 +40,7 @@
       "username": "kitty",
       "salt": "d216dffc77600ecc57f38ce4e8e96161",
       "pw_hash": "5fdf2f69b155b3850a8cef905bc6711212caab9e3ea77698bf4e18e8ee7ce6e5",
-      "name": "Priya Sharma",
+      "name": "Kavya Shree M",
       "programme": "Computer Science (AI)",
       "year": "2",
       "bio": "Exploring neural networks, computer vision, and graph theory.",
@@ -56,7 +56,7 @@
       "username": "legend",
       "salt": "bb66016e342d24f6e929707d9525b28f",
       "pw_hash": "2eaff1e7522ed785cc8ef8b4eb19e048cfa32ae33cb4d98082acdb8649091953",
-      "name": "Rahul Verma",
+      "name": "Likhith Gowda",
       "programme": "Electronics & VLSI",
       "year": "2",
       "bio": "Circuits enthusiast, signal processing, and FPGA development.",
@@ -72,7 +72,7 @@
       "username": "asha",
       "salt": "d2d87223aa7d7ca387b72a34a5ecf218",
       "pw_hash": "6f66ac3a0e483c7cdc126b4fb82522c6f0f8b4d4f915e1bc73f460001054f612",
-      "name": "Asha Rao",
+      "name": "Ananya K S",
       "programme": "Computer Science (AI)",
       "year": "2",
       "bio": "Focusing on graph algorithms and finding the most efficient routes on campus.",
@@ -87,7 +87,7 @@
       "username": "dev",
       "salt": "921b69bf05e379c60f9fba0eb6a15cd6",
       "pw_hash": "41227b3201330819dfe044f7ddbe77e169a665a821be65fed3fa1ce5bc6a69ca",
-      "name": "Dev Shah",
+      "name": "Darshan Gowda",
       "programme": "Electronics & Computer Science",
       "year": "2",
       "bio": "I like making small embedded gadgets beep, blink, and communicate wirelessly.",
@@ -102,7 +102,7 @@
       "username": "meera",
       "salt": "91022bc34859934c77b031204af728ad",
       "pw_hash": "d075d052aeefa8f9f3347fb0faf1cda8f1c2f26e4bf952e174750f640654e3e9",
-      "name": "Meera Nair",
+      "name": "Pankaj R Gowda",
       "programme": "Computer Science (AI)",
       "year": "3",
       "bio": "Developing indexing tools and prefix tries for academic notes retrieval.",
@@ -118,7 +118,7 @@
       "username": "kabir",
       "salt": "cf40816abdd0a571f4dc9494347bb82a",
       "pw_hash": "5dde3e11598a6c750fbbcd86c2bf70fc15d2e2085256dd73d1d49365cd6124c3",
-      "name": "Kabir Bose",
+      "name": "SJ Ruchith Gowda",
       "programme": "Electronics & VLSI",
       "year": "2",
       "bio": "Calibrating smart soil sensors and weather station telemetry nodes.",
@@ -133,7 +133,7 @@
       "username": "leela",
       "salt": "cb980525a864fcbc5ba172aa3cf6d8b6",
       "pw_hash": "4a4ff98ed0f4bbabe0632263cf20c8ef1f263ae435b776d481220a06e55ab8fa",
-      "name": "Leela Iyer",
+      "name": "Lavanya R",
       "programme": "Computer Science (AI)",
       "year": "1",
       "bio": "First year student learning modern web engineering and design systems.",
@@ -149,7 +149,7 @@
       "username": "ravi",
       "salt": "33037e40cc6cad7e79b21281acdcb208",
       "pw_hash": "3719c723c03c4341d16739cad11080bba329a377670fc697f1d6934b46629dc8",
-      "name": "Ravi Menon",
+      "name": "Rakshith Gowda",
       "programme": "Electronics & Computer Science",
       "year": "2",
       "bio": "Designing precision digital timers and lab instruments.",
@@ -188,6 +188,7 @@
       "dev",
       "kitty",
       "legend",
+      "ravi",
       "stormbreaker"
     ],
     "asha": [
@@ -209,6 +210,9 @@
       "hemanth_cu_250",
       "kitty"
     ],
+    "ravi": [
+      "hemanth_cu_250"
+    ],
     "stormbreaker": [
       "hemanth_cu_250"
     ],
@@ -225,7 +229,6 @@
     "leela": [
       "kabir"
     ],
-    "ravi": [],
     "prajwal_123": []
   },
   "requests": {
@@ -234,9 +237,6 @@
     ],
     "meera": [
       "stormbreaker"
-    ],
-    "hemanth_cu_250": [
-      "ravi"
     ]
   },
   "posts": {
@@ -1001,6 +1001,19 @@
         "post_id": null,
         "group_id": null,
         "timestamp": 1795711135.8628511,
+        "read": false
+      }
+    ],
+    "ravi": [
+      {
+        "id": 53,
+        "user": "ravi",
+        "kind": "request",
+        "message": "@hemanth_cu_250 accepted your connection request",
+        "actor": "hemanth_cu_250",
+        "post_id": null,
+        "group_id": null,
+        "timestamp": 1795757025.5206735,
         "read": false
       }
     ]
