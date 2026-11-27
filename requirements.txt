@@ -1,4 +1,4 @@
-# Chanakya Connect — Core Dependencies
+﻿# Chanakya Connect - Core Dependencies
 # The entire DSA engine is built strictly from scratch using Python's standard library
 # (collections.deque, heapq, dict, set, dataclasses, hashlib, etc.)
 Flask>=3.0.0
